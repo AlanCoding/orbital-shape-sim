@@ -1,0 +1,61 @@
+{
+  "description": "Four additional release seeds; encounter-only searches, not accepted physical cycles.",
+  "inputs": {
+    "mother_mass_kg": 5000000.0,
+    "scoop_mass_kg": 500000.0,
+    "collection_impulse_Ns": 6000000.0,
+    "center_altitude_m": 300000.0,
+    "perigee_altitude_m": 85000.0,
+    "mother_floor_m": 200000.0,
+    "lift_to_drag": 0.0,
+    "thrust_N": null,
+    "service_time_s": 300.0
+  },
+  "shot": {
+    "arm_m": 90000.0,
+    "spin_rad_s": -0.0014980733057605657,
+    "phase_rad": 1.2,
+    "flight_s": 4996.0,
+    "reference_drag_m_s2": 0.03,
+    "reel_a_m": 0.0,
+    "reel_b_m": 0.0
+  },
+  "search_seeds": [
+    [
+      50,
+      -2.721881502332285,
+      1.2,
+      0.9,
+      -1.5,
+      0,
+      0
+    ],
+    [
+      40,
+      -2.745659189224716,
+      0.8,
+      0.9,
+      -1.5,
+      0,
+      0
+    ],
+    [
+      70,
+      0.1093415863425569,
+      2.7,
+      0.9,
+      -1.5,
+      0,
+      0
+    ],
+    [
+      50,
+      0.48185070314553397,
+      3.5,
+      0.9,
+      -1.5,
+      0,
+      0
+    ]
+  ]
+}

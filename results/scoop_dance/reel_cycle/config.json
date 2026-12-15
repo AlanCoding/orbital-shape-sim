@@ -1,0 +1,28 @@
+{
+  "description": "Ideal staggered two-collector periodic orbit with a two-coordinate radial reel controller. Fixed circular midpoint, zero tidal torque; continuous atmospheric load.",
+  "inputs": {
+    "mother_mass_kg": 5000000.0,
+    "scoop_mass_kg": 500000.0,
+    "collection_impulse_Ns": 6000000.0,
+    "center_altitude_m": 400000.0,
+    "perigee_altitude_m": 85000.0,
+    "mother_floor_m": 200000.0,
+    "acceleration_limit_m_s2": 0.980665,
+    "lift_to_drag": 0.0,
+    "service_time_s": 300.0
+  },
+  "release_radius_m": 175000.0,
+  "outer_seed": [
+    -1.16208,
+    1.01368,
+    0.80059,
+    -1.5
+  ],
+  "extra_turns": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "selected_extra_turns": 0
+}

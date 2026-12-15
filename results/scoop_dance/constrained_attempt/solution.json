@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "mother_mass_kg": 5000000.0,
+    "scoop_mass_kg": 500000.0,
+    "collection_impulse_Ns": 6000000.0,
+    "center_altitude_m": 375961.49180806713,
+    "perigee_altitude_m": 85000.0,
+    "mother_floor_m": 200000.0,
+    "acceleration_limit_m_s2": 0.980665,
+    "reel_speed_limit_m_s": 300.0,
+    "reel_power_limit_W": 300000000.0,
+    "lift_to_drag": 0.9999999999999998,
+    "scale_height_m": 7000.0,
+    "thrust_N": null,
+    "service_time_s": 300.0,
+    "motor_efficiency": 1.0,
+    "regeneration_efficiency": 1.0
+  },
+  "shot": {
+    "arm_m": 179999.99999994447,
+    "spin_rad_s": -0.001192764764139493,
+    "phase_rad": 3.918161527756487,
+    "flight_s": 4506.818862333495,
+    "reference_drag_m_s2": 0.16869886832178793,
+    "reel_a_m": -38637.84775658972,
+    "reel_b_m": -3011.337054007436
+  }
+}

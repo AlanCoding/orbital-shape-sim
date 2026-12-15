@@ -2,6 +2,27 @@
 
 A simulator for multi-mass systems and tethers in orbit.
 
+## Multi-ship atmospheric scoop orbits
+
+The [scoop orbit study](docs/scoop_dance/README.md) integrates the v2 handoff from
+the adjacent `atmo-scoops` project. Its `src/scoop_dance/` package models a
+mothership split into two equal barbell masses, continuous thrust, finite-duration
+collection impulses, detachable scoops, and tension-only cable replay.
+
+The latest [two-coordinate reel controller](docs/scoop_dance/reel_control.md)
+closes an **ideal two-collector cycle**, including capture velocity, tip service,
+reset and half-orbit symmetry. It bounds added spool acceleration to 0.1 g and
+searches integer winding branches. This result prescribes a circular midpoint
+and omits tidal torque; a complete freely coupled finite-mass cycle remains
+unverified. Earlier rejected finite-mass trials are retained separately.
+
+```bash
+PYTHONPATH=src MPLCONFIGDIR=/tmp/mplconfig python -m scoop_dance reel-cycle --animate
+PYTHONPATH=src MPLCONFIGDIR=/tmp/mplconfig python -m scoop_dance paired --out results/scoop_dance/paired
+PYTHONPATH=src MPLCONFIGDIR=/tmp/mplconfig python -m scoop_dance fleet --out results/scoop_dance/fleet
+PYTHONPATH=src python -m pytest -q tests/test_scoop_dance.py
+```
+
 ## Rigid Barbell Simulation
 
 This project simulates a rigid barbell in a 2D central gravity field around Earth. It generates educational GIFs illustrating:

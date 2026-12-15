@@ -1,0 +1,111 @@
+{
+  "status": "CONSTRAINT_VIOLATION",
+  "encounter_closed": false,
+  "verified_cycle": false,
+  "inputs": {
+    "mother_mass_kg": 5000000.0,
+    "scoop_mass_kg": 500000.0,
+    "collection_impulse_Ns": 6000000.0,
+    "center_altitude_m": 375961.49180806713,
+    "perigee_altitude_m": 85000.0,
+    "mother_floor_m": 200000.0,
+    "acceleration_limit_m_s2": 0.980665,
+    "reel_speed_limit_m_s": 300.0,
+    "reel_power_limit_W": 300000000.0,
+    "lift_to_drag": 0.9999999999999998,
+    "scale_height_m": 7000.0,
+    "thrust_N": null,
+    "service_time_s": 300.0,
+    "motor_efficiency": 1.0,
+    "regeneration_efficiency": 1.0
+  },
+  "shot": {
+    "arm_m": 179999.99999994447,
+    "spin_rad_s": -0.001192764764139493,
+    "phase_rad": 3.918161527756487,
+    "flight_s": 4506.818862333495,
+    "reference_drag_m_s2": 0.16869886832178793,
+    "reel_a_m": -38637.84775658972,
+    "reel_b_m": -3011.337054007436
+  },
+  "total_continuous_thrust_N": 1039.3579877414334,
+  "encounter_position_error_m": 11559.786380064452,
+  "encounter_speed_error_m_s": 7.410787904505872,
+  "perigee_altitudes_m": [
+    96356.92424748745
+  ],
+  "drag_impulse_Ns": 5400415.662638567,
+  "mother_min_altitude_m": 195585.6481237039,
+  "peak_acceleration_m_s2": 0.9253130683925509,
+  "minimum_tension_N": -277215.09723128204,
+  "peak_tension_N": 2313279.724838277,
+  "maximum_full_length_m": 359999.99999988894,
+  "peak_reel_speed_m_s": 36.31067203576288,
+  "peak_reel_power_W": 78172338.16126367,
+  "reel_work_J": -853339289.7947488,
+  "aero_work_J": -43234704366.854195,
+  "gross_reel_motoring_J": 41383506920.57899,
+  "gross_reel_recovery_J": 42236846210.37947,
+  "reel_electrical_net_J": -853339289.8004837,
+  "reel_conversion_heat_J": 0.0,
+  "aero_angular_momentum_kg_m2_s": -34983131331645.06,
+  "thrust_work_J": 35984869428.71493,
+  "thrust_angular_momentum_kg_m2_s": 31629478820144.184,
+  "circular_torque_replacement_work_J": 39790233174.209,
+  "energy_not_replaced_by_circular_torque_thrust_J": 3444471192.645195,
+  "energy_accounting_error_J": 0.2934722900390625,
+  "angular_momentum_accounting_error_kg_m2_s": 252.771484375,
+  "mother_phase_turns": 0.8165622755999391,
+  "violations": [
+    {
+      "constraint": "negative_tension_N",
+      "first_sample_time_s": 816.860918797946,
+      "value": -8321.2903756662,
+      "limit": -1e-05
+    },
+    {
+      "constraint": "mother_altitude_m",
+      "first_sample_time_s": 225.34094311667477,
+      "value": 199723.49178428762,
+      "limit": 200000.0
+    },
+    {
+      "constraint": "collection_impulse_Ns",
+      "value": 5400415.662638567,
+      "limit": 6000000.0
+    }
+  ],
+  "convergence": [
+    {
+      "rtol": 2e-09,
+      "max_step_s": 40.0,
+      "encounter_position_error_m": 11559.786380017558,
+      "encounter_speed_error_m_s": 7.410787904538594,
+      "peak_tension_N": 2313279.7248382,
+      "mother_min_altitude_m": 195585.6481237039,
+      "energy_accounting_error_J": 1.0658912658691406,
+      "angular_momentum_accounting_error_kg_m2_s": 952.2587890625
+    },
+    {
+      "rtol": 2e-10,
+      "max_step_s": 20.0,
+      "encounter_position_error_m": 11559.786380019466,
+      "encounter_speed_error_m_s": 7.410787904529033,
+      "peak_tension_N": 2313279.724838252,
+      "mother_min_altitude_m": 195585.6481237039,
+      "energy_accounting_error_J": 0.17271816730499268,
+      "angular_momentum_accounting_error_kg_m2_s": 136.0
+    },
+    {
+      "rtol": 2e-11,
+      "max_step_s": 10.0,
+      "encounter_position_error_m": 11559.786380064452,
+      "encounter_speed_error_m_s": 7.410787904505872,
+      "peak_tension_N": 2313279.724838277,
+      "mother_min_altitude_m": 195585.6481237039,
+      "energy_accounting_error_J": 0.2934722900390625,
+      "angular_momentum_accounting_error_kg_m2_s": 252.771484375
+    }
+  ],
+  "service_policy": "At the massive mothership half / tether tip"
+}

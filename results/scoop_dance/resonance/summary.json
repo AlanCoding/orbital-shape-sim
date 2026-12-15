@@ -1,0 +1,32 @@
+[
+  {
+    "mother_turns": 2,
+    "scoop_turns": 3,
+    "status": "IDEALIZED_ONLY",
+    "mother_radius_m": 10732527.590783395,
+    "apogee_radius_m": 9917765.922355134,
+    "length_m": 814761.6684282608,
+    "scoop_period_s": 7376.88039135717,
+    "mother_period_s": 11065.320587035752
+  },
+  {
+    "mother_turns": 3,
+    "scoop_turns": 4,
+    "status": "IDEALIZED_ONLY",
+    "mother_radius_m": 9192816.551318884,
+    "apogee_radius_m": 8713868.732444676,
+    "length_m": 478947.81887420826,
+    "scoop_period_s": 6578.776527749068,
+    "mother_period_s": 8771.702036998759
+  },
+  {
+    "mother_turns": 4,
+    "scoop_turns": 5,
+    "status": "IDEALIZED_ONLY",
+    "mother_radius_m": 8468237.354905937,
+    "apogee_radius_m": 8132274.456666556,
+    "length_m": 335962.8982393807,
+    "scoop_period_s": 6204.267307993747,
+    "mother_period_s": 7755.334134992181
+  }
+]

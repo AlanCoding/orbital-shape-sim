@@ -1,0 +1,53 @@
+{
+  "description": "Historical adjacent-repo reference only: 1000 t collector, 9744 t assumed station, 6.979 MN s collection load; not finalized v2 hardware.",
+  "inputs": {
+    "mother_mass_kg": 9744000,
+    "scoop_mass_kg": 1000000,
+    "collection_impulse_Ns": 6979000,
+    "center_altitude_m": 300000.0,
+    "perigee_altitude_m": 85000.0,
+    "mother_floor_m": 200000.0,
+    "lift_to_drag": 0.0,
+    "thrust_N": null,
+    "service_time_s": 300.0
+  },
+  "shot": {
+    "arm_m": 117528.26720612739,
+    "spin_rad_s": -0.0013264395083293942,
+    "phase_rad": 4.218404415809519,
+    "flight_s": 4876.682064672698,
+    "reference_drag_m_s2": 0.03213980545396168,
+    "reel_a_m": 61353.84332235784,
+    "reel_b_m": 32913.613184547394
+  },
+  "search_seeds": [
+    [
+      90.0,
+      -1.498,
+      1.2,
+      0.92,
+      -1.5,
+      0.0,
+      0.0
+    ],
+    [
+      90.0,
+      -1.803,
+      4.6,
+      0.9,
+      -1.5,
+      0.0,
+      0.0
+    ],
+    [
+      140.0,
+      -0.935,
+      1.2,
+      0.95,
+      -1.5,
+      0.0,
+      0.0
+    ]
+  ],
+  "source": "atmo-scoops/docs/publication/V2_TETHER_CONCEPTS.md: lighter collector reference, 4:5 study; low-orbit application is a new assumption"
+}

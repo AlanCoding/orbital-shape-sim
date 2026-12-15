@@ -1,0 +1,213 @@
+{
+  "inputs": {
+    "mother_mass_kg": 5000000.0,
+    "scoop_mass_kg": 500000.0,
+    "collection_impulse_Ns": 6000000.0,
+    "center_altitude_m": 300000.0,
+    "perigee_altitude_m": 85000.0,
+    "mother_floor_m": 200000.0,
+    "lift_to_drag": 0.0,
+    "thrust_N": null,
+    "service_time_s": 300.0
+  },
+  "description": "Unconstrained encounter search, 7 starts; constraints audited separately. No globally optimal claim.",
+  "records": [
+    {
+      "shot": {
+        "arm_m": 121660.26517248273,
+        "spin_rad_s": -0.0011843807493191782,
+        "phase_rad": 0.9583516076268617,
+        "flight_s": 5725.609988019688,
+        "reference_drag_m_s2": 0.03074550193383152,
+        "reel_a_m": 32186.714378652214,
+        "reel_b_m": -77274.38523983813
+      },
+      "residual_norm": 6.158365978978934e-09,
+      "nfev": 66,
+      "solver_message": "`xtol` termination condition is satisfied.",
+      "initial_seed": [
+        90.0,
+        -1.498,
+        1.2,
+        0.92,
+        -1.5,
+        0.0,
+        0.0
+      ],
+      "max_nfev": 140
+    },
+    {
+      "shot": {
+        "arm_m": 94757.12084770456,
+        "spin_rad_s": -0.0015603418456859046,
+        "phase_rad": 4.653177408069549,
+        "flight_s": 5328.11316188509,
+        "reference_drag_m_s2": 0.011148570349336268,
+        "reel_a_m": -39274.56577423047,
+        "reel_b_m": 66329.97423016705
+      },
+      "residual_norm": 0.7768886789126063,
+      "nfev": 46,
+      "solver_message": "`xtol` termination condition is satisfied.",
+      "initial_seed": [
+        90.0,
+        -1.803,
+        4.6,
+        0.9,
+        -1.5,
+        0.0,
+        0.0
+      ],
+      "max_nfev": 140
+    },
+    {
+      "shot": {
+        "arm_m": 113002.33045465399,
+        "spin_rad_s": -0.0011964270417465137,
+        "phase_rad": 1.1430464297357412,
+        "flight_s": 5742.113634865252,
+        "reference_drag_m_s2": 0.03079730335834804,
+        "reel_a_m": 68099.84014951924,
+        "reel_b_m": -54944.26657604414
+      },
+      "residual_norm": 3.391001912253855e-09,
+      "nfev": 50,
+      "solver_message": "`xtol` termination condition is satisfied.",
+      "initial_seed": [
+        140.0,
+        -0.935,
+        1.2,
+        0.95,
+        -1.5,
+        0.0,
+        0.0
+      ],
+      "max_nfev": 140
+    },
+    {
+      "shot": {
+        "arm_m": 67677.59767283071,
+        "spin_rad_s": -0.0025369231345349456,
+        "phase_rad": 1.5529548006721745,
+        "flight_s": 5507.732242484291,
+        "reference_drag_m_s2": 0.015541220417544905,
+        "reel_a_m": 44460.85464069492,
+        "reel_b_m": -47374.31801185052
+      },
+      "residual_norm": 0.590339512107859,
+      "nfev": 68,
+      "solver_message": "`xtol` termination condition is satisfied.",
+      "initial_seed": [
+        50,
+        -2.721881502332285,
+        1.2,
+        0.9,
+        -1.5,
+        0,
+        0
+      ],
+      "max_nfev": 120
+    },
+    {
+      "shot": {
+        "arm_m": 67438.3100517472,
+        "spin_rad_s": -0.0025502225156987493,
+        "phase_rad": 1.5530133706076006,
+        "flight_s": 5508.120356327753,
+        "reference_drag_m_s2": 0.015574407102472371,
+        "reel_a_m": 45484.63405887685,
+        "reel_b_m": -47206.81652115934
+      },
+      "residual_norm": 0.5900749899836021,
+      "nfev": 76,
+      "solver_message": "`xtol` termination condition is satisfied.",
+      "initial_seed": [
+        40,
+        -2.745659189224716,
+        0.8,
+        0.9,
+        -1.5,
+        0,
+        0
+      ],
+      "max_nfev": 120
+    },
+    {
+      "shot": {
+        "arm_m": 115521.21847452747,
+        "spin_rad_s": -0.0010104725671865379,
+        "phase_rad": 1.6560668893337962,
+        "flight_s": 5383.762538139731,
+        "reference_drag_m_s2": 0.024174318550117962,
+        "reel_a_m": 55297.60319801667,
+        "reel_b_m": 59346.80644792439
+      },
+      "residual_norm": 0.34489605206907625,
+      "nfev": 120,
+      "solver_message": "The maximum number of function evaluations is exceeded.",
+      "initial_seed": [
+        70,
+        0.1093415863425569,
+        2.7,
+        0.9,
+        -1.5,
+        0,
+        0
+      ],
+      "max_nfev": 120
+    },
+    {
+      "shot": {
+        "arm_m": 117528.26720612739,
+        "spin_rad_s": -0.0013264395083293942,
+        "phase_rad": 4.218404415809519,
+        "flight_s": 4876.682064672698,
+        "reference_drag_m_s2": 0.03213980545396168,
+        "reel_a_m": 61353.84332235784,
+        "reel_b_m": 32913.613184547394
+      },
+      "residual_norm": 1.4957817091034937e-09,
+      "nfev": 53,
+      "solver_message": "`xtol` termination condition is satisfied.",
+      "initial_seed": [
+        50,
+        0.48185070314553397,
+        3.5,
+        0.9,
+        -1.5,
+        0,
+        0
+      ],
+      "max_nfev": 120
+    }
+  ],
+  "coordinate_units": [
+    "half_length_km",
+    "spin_milliradian_per_s",
+    "phase_rad",
+    "flight_over_nominal_period",
+    "log10_reference_drag_acceleration",
+    "reel_a_over_half_length",
+    "reel_b_over_half_length"
+  ],
+  "bounds": {
+    "lower": [
+      20,
+      -5,
+      0.01,
+      0.55,
+      -5,
+      -0.7,
+      -0.7
+    ],
+    "upper": [
+      180,
+      5,
+      6.2731853071795864,
+      1.15,
+      0,
+      0.7,
+      0.7
+    ]
+  }
+}

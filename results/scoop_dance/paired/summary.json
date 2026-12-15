@@ -1,0 +1,59 @@
+{
+  "status": "IDEALIZED_ONLY",
+  "arm_m": 70000.0,
+  "full_length_m": 140000.0,
+  "spin_rad_s": -0.002479103875629773,
+  "center_tangential_offset_m_s": 0.6973635310107361,
+  "perigee_altitude_m": 85158.22274688352,
+  "apogee_altitude_m": 525467.7783665257,
+  "eccentricity_vectors": [
+    [
+      0.0,
+      0.03294028948993158
+    ],
+    [
+      0.0,
+      -0.03294028948993158
+    ]
+  ],
+  "ideal_scoop_period_s": 5437.65983210223,
+  "ideal_apsidal_separation_deg": 180.0,
+  "verified_cycle": false,
+  "continuous_perigee_retargeted": true,
+  "total_thrust_N": 2138.3328941452087,
+  "reference_drag_m_s2": [
+    0.031178373655283656,
+    0.031178373655283656
+  ],
+  "perigees": [
+    {
+      "time_s": 1316.9823934815142,
+      "altitude_m": 84999.99999998882,
+      "longitude_deg": 90.38392719466397
+    },
+    {
+      "time_s": 4131.702906653965,
+      "altitude_m": 85000.00000001676,
+      "longitude_deg": -89.61607280533663
+    }
+  ],
+  "drag_impulses_Ns": [
+    6000000.0000108285,
+    5999999.999986396
+  ],
+  "mother_min_altitude_m": 230178.01820218004,
+  "minimum_tension_N": 841368.5168197755,
+  "peak_tension_N": 2037888.7294383107,
+  "peak_tether_acceleration_m_s2": 0.8151554917753243,
+  "peak_non_gravitational_acceleration_m_s2": 0.8151557742349078,
+  "encounter_position_errors_m": [
+    58293.05430096615,
+    127278.15113669752
+  ],
+  "encounter_speed_errors_m_s": [
+    495.4418998688474,
+    337.9050759068478
+  ],
+  "perigee_time_spacing_s": 2814.7205131724513,
+  "nominal_half_period_s": 2715.5885645736034
+}

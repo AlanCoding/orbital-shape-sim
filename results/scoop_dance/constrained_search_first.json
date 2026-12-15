@@ -1,0 +1,55 @@
+{
+  "inputs": {
+    "mother_mass_kg": 5000000.0,
+    "scoop_mass_kg": 500000.0,
+    "collection_impulse_Ns": 6000000.0,
+    "center_altitude_m": 356181.44284880627,
+    "perigee_altitude_m": 85000.0,
+    "mother_floor_m": 200000.0,
+    "acceleration_limit_m_s2": 0.980665,
+    "reel_speed_limit_m_s": 300.0,
+    "reel_power_limit_W": 300000000.0,
+    "lift_to_drag": 0.9999999999999998,
+    "scale_height_m": 7000.0,
+    "thrust_N": null,
+    "service_time_s": 300.0
+  },
+  "shot": {
+    "arm_m": 159545.94980677994,
+    "spin_rad_s": -0.0011602274061214678,
+    "phase_rad": 0.7942741082184567,
+    "flight_s": 4987.320141457658,
+    "reference_drag_m_s2": 0.06586121785996978,
+    "reel_a_m": -12593.011927879594,
+    "reel_b_m": -3354.68451567391
+  },
+  "residual_norm": 4.256614519129764,
+  "encounter_residual_norm": 1.8668227659287748,
+  "nfev": 120,
+  "solver_message": "The maximum number of function evaluations is exceeded.",
+  "mesh_samples": 81,
+  "search_bounds": {
+    "lower": [
+      20.0,
+      -5.0,
+      0.01,
+      0.55,
+      -5.0,
+      -0.7,
+      -0.7,
+      240.0,
+      -1.0
+    ],
+    "upper": [
+      180.0,
+      5.0,
+      6.2731853071795864,
+      1.08,
+      0.0,
+      0.7,
+      0.7,
+      550.0,
+      1.0
+    ]
+  }
+}

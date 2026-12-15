@@ -1,0 +1,438 @@
+[
+  {
+    "status": "IDEALIZED_ONLY",
+    "idealized_cycle_closed": true,
+    "verified_finite_mass_cycle": false,
+    "model": "prescribed circular midpoint, torque-free rotor, continuous atmospheric collection",
+    "control_coordinates": [
+      "hold_radius_m",
+      "intercept_radius_m"
+    ],
+    "extra_turns": 0,
+    "full_rotations_per_half_orbit": 1,
+    "half_period_s": 2776.812135626114,
+    "flight_s": 5000.615202170071,
+    "capture_phase_s": 2223.803066543957,
+    "service_and_reset_time_s": 553.0090690821571,
+    "initial_spin_rad_s": -0.0011616575084594139,
+    "initial_angle_rad": 1.0139137856698073,
+    "release_radius_m": 175000.0,
+    "hold_radius_m": 102679.65851571811,
+    "intercept_radius_m": 182212.16217699068,
+    "intercept_radial_velocity_m_s": -9.477727320086528,
+    "maximum_full_diameter_m": 364910.0509046902,
+    "phase_change_per_half_orbit_rad": -6.283185307179625,
+    "inner_residual": [
+      -1.5987211554602254e-14,
+      0.0
+    ],
+    "inner_jacobian": [
+      [
+        8.709409516249877e-05,
+        1.4414161655373903e-05
+      ],
+      [
+        0.0,
+        2.0000000001164153
+      ]
+    ],
+    "catch_position_error_m": 1.0255126070950757e-08,
+    "catch_velocity_error_m_s": 1.124982816404825e-11,
+    "half_orbit_symmetry_position_error_m": 1.2703680308259782e-08,
+    "half_orbit_symmetry_velocity_error_m_s": 1.8727642129282687e-11,
+    "perigee_altitude_m": 84999.99999999814,
+    "collection_impulse_each_Ns": 6000000.000001092,
+    "perigee_time_A_s": 3941.615090264564,
+    "perigee_time_B_s": 1164.8029546384505,
+    "mother_min_altitude_m": 243246.01727810502,
+    "peak_spool_acceleration_each_end_m_s2": 0.9570545237878948,
+    "full_line_acceleration_limit_m_s2": 1.96133,
+    "minimum_inward_tension_acceleration_m_s2": 0.0007064189996838222,
+    "peak_centripetal_acceleration_m_s2": 1.169109408368328,
+    "peak_inward_tension_acceleration_m_s2": 1.201725393089955,
+    "peak_reel_rate_each_end_m_s": 213.55991981962316,
+    "peak_ideal_reel_power_W": 844017108.0418559,
+    "per_orbit_aerodynamic_energy_loss_J": 96284218894.4505,
+    "per_orbit_aerodynamic_angular_momentum_loss_kg_m2_s": 77597826023855.33,
+    "equivalent_circular_torque_replacement_thrust_N": 2061.402115218956,
+    "full_orbit_total_energy_state_residual_J": -0.03125,
+    "full_orbit_total_angular_momentum_state_residual_kg_m2_s": -64.0,
+    "outer_solve": {
+      "coordinates": [
+        -1.1616575084594138,
+        1.0139137856698073,
+        0.8008475035141457,
+        -1.4336713931151623
+      ],
+      "residual": [
+        -1.8626451492309572e-14,
+        1.8207356333732606e-13,
+        5.513429641723633e-14,
+        -2.4868995751603507e-14
+      ],
+      "evaluations": 21,
+      "release_radius_m": 175000.0,
+      "solver_message": "The solution converged."
+    },
+    "stroke_times_s": [
+      [
+        0.0,
+        665.1897086078038
+      ],
+      [
+        665.1897086078038,
+        1511.612868021351
+      ],
+      [
+        1511.612868021351,
+        2223.803066543957
+      ],
+      [
+        2223.803066543957,
+        2776.812135626114
+      ]
+    ],
+    "controller_force_replay": {
+      "max_position_error_m": 1.2435077743110128e-09,
+      "max_velocity_error_m_s": 2.123845398758636e-12,
+      "max_specific_angular_momentum_error_m2_s": 2.9802322387695312e-08,
+      "rtol": 2e-11,
+      "max_step_s": 5.0
+    },
+    "independent_second_collector": {
+      "catch_position_error_m": 1.5045976658727518e-08,
+      "catch_velocity_error_m_s": 9.094947017729282e-12,
+      "maximum_rotated_trajectory_error_m": 4.424517422996351e-08,
+      "maximum_rotated_velocity_error_m_s": 3.551690349880416e-11,
+      "perigee_longitude_separation_deg": 179.9999999999976,
+      "perigee_epoch_spacing_s": 2776.8121356260754
+    }
+  },
+  {
+    "status": "IDEALIZED_ONLY",
+    "idealized_cycle_closed": true,
+    "verified_finite_mass_cycle": false,
+    "model": "prescribed circular midpoint, torque-free rotor, continuous atmospheric collection",
+    "control_coordinates": [
+      "hold_radius_m",
+      "intercept_radius_m"
+    ],
+    "extra_turns": 1,
+    "full_rotations_per_half_orbit": 2,
+    "half_period_s": 2776.812135626114,
+    "flight_s": 5000.615202170071,
+    "capture_phase_s": 2223.803066543957,
+    "service_and_reset_time_s": 553.0090690821571,
+    "initial_spin_rad_s": -0.0011616575084594139,
+    "initial_angle_rad": 1.0139137856698073,
+    "release_radius_m": 175000.0,
+    "hold_radius_m": 60140.51109748943,
+    "intercept_radius_m": 182212.16217699068,
+    "intercept_radial_velocity_m_s": -9.477727320086528,
+    "maximum_full_diameter_m": 364950.7501870077,
+    "phase_change_per_half_orbit_rad": -12.566370614359156,
+    "inner_residual": [
+      4.085620730620576e-14,
+      0.0
+    ],
+    "inner_jacobian": [
+      [
+        0.0002807668632964777,
+        3.266469180474019e-05
+      ],
+      [
+        0.0,
+        2.0000000001164153
+      ]
+    ],
+    "catch_position_error_m": 1.1185567965232128e-08,
+    "catch_velocity_error_m_s": 1.3021982397982677e-11,
+    "half_orbit_symmetry_position_error_m": 9.900094766853983e-09,
+    "half_orbit_symmetry_velocity_error_m_s": 1.6019762327967815e-11,
+    "perigee_altitude_m": 84999.99999999814,
+    "collection_impulse_each_Ns": 6000000.000001092,
+    "perigee_time_A_s": 3941.615090264564,
+    "perigee_time_B_s": 1164.8029546384505,
+    "mother_min_altitude_m": 242380.17821803503,
+    "peak_spool_acceleration_each_end_m_s2": 0.9806649999986189,
+    "full_line_acceleration_limit_m_s2": 1.96133,
+    "minimum_inward_tension_acceleration_m_s2": 0.12995678056288162,
+    "peak_centripetal_acceleration_m_s2": 5.818446678673735,
+    "peak_inward_tension_acceleration_m_s2": 5.818446678673735,
+    "peak_reel_rate_each_end_m_s": 268.2424263309086,
+    "peak_ideal_reel_power_W": 1800909758.5026302,
+    "per_orbit_aerodynamic_energy_loss_J": 96284218894.4505,
+    "per_orbit_aerodynamic_angular_momentum_loss_kg_m2_s": 77597826023855.33,
+    "equivalent_circular_torque_replacement_thrust_N": 2061.402115218956,
+    "full_orbit_total_energy_state_residual_J": 0.0,
+    "full_orbit_total_angular_momentum_state_residual_kg_m2_s": 0.0,
+    "outer_solve": {
+      "coordinates": [
+        -1.1616575084594138,
+        1.0139137856698073,
+        0.8008475035141457,
+        -1.4336713931151623
+      ],
+      "residual": [
+        -1.8626451492309572e-14,
+        1.8207356333732606e-13,
+        5.513429641723633e-14,
+        -2.4868995751603507e-14
+      ],
+      "evaluations": 21,
+      "release_radius_m": 175000.0,
+      "solver_message": "The solution converged."
+    },
+    "stroke_times_s": [
+      [
+        0.0,
+        838.298573474565
+      ],
+      [
+        838.298573474565,
+        1357.0558724124776
+      ],
+      [
+        1357.0558724124776,
+        2223.803066543957
+      ],
+      [
+        2223.803066543957,
+        2776.812135626114
+      ]
+    ],
+    "controller_force_replay": {
+      "max_position_error_m": 1.1844400866611763e-09,
+      "max_velocity_error_m_s": 2.289943760647834e-12,
+      "max_specific_angular_momentum_error_m2_s": 4.470348358154297e-08,
+      "rtol": 2e-11,
+      "max_step_s": 5.0
+    },
+    "independent_second_collector": {
+      "catch_position_error_m": 8.831865097322147e-08,
+      "catch_velocity_error_m_s": 1.5582380980094659e-10,
+      "maximum_rotated_trajectory_error_m": 9.478009031619403e-08,
+      "maximum_rotated_velocity_error_m_s": 1.4952269926697829e-10,
+      "perigee_longitude_separation_deg": 179.99999999999838,
+      "perigee_epoch_spacing_s": 2776.812135626149
+    }
+  },
+  {
+    "status": "IDEALIZED_ONLY",
+    "idealized_cycle_closed": true,
+    "verified_finite_mass_cycle": false,
+    "model": "prescribed circular midpoint, torque-free rotor, continuous atmospheric collection",
+    "control_coordinates": [
+      "hold_radius_m",
+      "intercept_radius_m"
+    ],
+    "extra_turns": 2,
+    "full_rotations_per_half_orbit": 3,
+    "half_period_s": 2776.812135626114,
+    "flight_s": 5000.615202170071,
+    "capture_phase_s": 2223.803066543957,
+    "service_and_reset_time_s": 553.0090690821571,
+    "initial_spin_rad_s": -0.0011616575084594139,
+    "initial_angle_rad": 1.0139137856698073,
+    "release_radius_m": 175000.0,
+    "hold_radius_m": 44776.08197946932,
+    "intercept_radius_m": 182212.16217699068,
+    "intercept_radial_velocity_m_s": -9.477727320086528,
+    "maximum_full_diameter_m": 364966.72931866,
+    "phase_change_per_half_orbit_rad": -18.849555921538478,
+    "inner_residual": [
+      3.090860900556436e-13,
+      0.0
+    ],
+    "inner_jacobian": [
+      [
+        0.0005914307370780136,
+        5.6116875182254944e-05
+      ],
+      [
+        0.0,
+        2.0000000001164153
+      ]
+    ],
+    "catch_position_error_m": 1.0730032483668476e-07,
+    "catch_velocity_error_m_s": 1.1459994147251743e-10,
+    "half_orbit_symmetry_position_error_m": 5.551534108250885e-08,
+    "half_orbit_symmetry_velocity_error_m_s": 2.327102643584394e-10,
+    "perigee_altitude_m": 84999.99999999814,
+    "collection_impulse_each_Ns": 6000000.000001092,
+    "perigee_time_A_s": 3941.615090264564,
+    "perigee_time_B_s": 1164.8029546384505,
+    "mother_min_altitude_m": 241973.1639986299,
+    "peak_spool_acceleration_each_end_m_s2": 0.9806650000093974,
+    "full_line_acceleration_limit_m_s2": 1.96133,
+    "minimum_inward_tension_acceleration_m_s2": 0.12995678056288162,
+    "peak_centripetal_acceleration_m_s2": 14.098409970547165,
+    "peak_inward_tension_acceleration_m_s2": 14.098409970547163,
+    "peak_reel_rate_each_end_m_s": 284.71855897770763,
+    "peak_ideal_reel_power_W": 4461956903.161753,
+    "per_orbit_aerodynamic_energy_loss_J": 96284218894.4505,
+    "per_orbit_aerodynamic_angular_momentum_loss_kg_m2_s": 77597826023855.33,
+    "equivalent_circular_torque_replacement_thrust_N": 2061.402115218956,
+    "full_orbit_total_energy_state_residual_J": 0.15625,
+    "full_orbit_total_angular_momentum_state_residual_kg_m2_s": 0.0,
+    "outer_solve": {
+      "coordinates": [
+        -1.1616575084594138,
+        1.0139137856698073,
+        0.8008475035141457,
+        -1.4336713931151623
+      ],
+      "residual": [
+        -1.8626451492309572e-14,
+        1.8207356333732606e-13,
+        5.513429641723633e-14,
+        -2.4868995751603507e-14
+      ],
+      "evaluations": 21,
+      "release_radius_m": 175000.0,
+      "solver_message": "The solution converged."
+    },
+    "stroke_times_s": [
+      [
+        0.0,
+        892.607776763267
+      ],
+      [
+        892.607776763267,
+        1305.2986169293883
+      ],
+      [
+        1305.2986169293881,
+        2223.803066543957
+      ],
+      [
+        2223.803066543957,
+        2776.812135626114
+      ]
+    ],
+    "controller_force_replay": {
+      "max_position_error_m": 2.237969127828773e-09,
+      "max_velocity_error_m_s": 2.087012916341089e-11,
+      "max_specific_angular_momentum_error_m2_s": 4.023313522338867e-07,
+      "rtol": 2e-11,
+      "max_step_s": 5.0
+    },
+    "independent_second_collector": {
+      "catch_position_error_m": 6.122870464104542e-08,
+      "catch_velocity_error_m_s": 7.478347492241197e-11,
+      "maximum_rotated_trajectory_error_m": 2.109610097070534e-07,
+      "maximum_rotated_velocity_error_m_s": 1.7486203516779356e-10,
+      "perigee_longitude_separation_deg": 179.99999999998883,
+      "perigee_epoch_spacing_s": 2776.8121356262945
+    }
+  },
+  {
+    "status": "IDEALIZED_ONLY",
+    "idealized_cycle_closed": true,
+    "verified_finite_mass_cycle": false,
+    "model": "prescribed circular midpoint, torque-free rotor, continuous atmospheric collection",
+    "control_coordinates": [
+      "hold_radius_m",
+      "intercept_radius_m"
+    ],
+    "extra_turns": 3,
+    "full_rotations_per_half_orbit": 4,
+    "half_period_s": 2776.812135626114,
+    "flight_s": 5000.615202170071,
+    "capture_phase_s": 2223.803066543957,
+    "service_and_reset_time_s": 553.0090690821571,
+    "initial_spin_rad_s": -0.0011616575084594139,
+    "initial_angle_rad": 1.0139137856698073,
+    "release_radius_m": 175000.0,
+    "hold_radius_m": 36591.482908070066,
+    "intercept_radius_m": 182212.16217699068,
+    "intercept_radial_velocity_m_s": -9.477727320086528,
+    "maximum_full_diameter_m": 364974.25751193473,
+    "phase_change_per_half_orbit_rad": -25.132741228718302,
+    "inner_residual": [
+      6.750155989720952e-14,
+      0.0
+    ],
+    "inner_jacobian": [
+      [
+        0.000992536737420835,
+        8.170377574501231e-05
+      ],
+      [
+        0.0,
+        2.0000000001164153
+      ]
+    ],
+    "catch_position_error_m": 2.0510252141901515e-08,
+    "catch_velocity_error_m_s": 2.2900491443604864e-11,
+    "half_orbit_symmetry_position_error_m": 1.3536253807832146e-08,
+    "half_orbit_symmetry_velocity_error_m_s": 5.967273097869793e-11,
+    "perigee_altitude_m": 84999.99999999814,
+    "collection_impulse_each_Ns": 6000000.000001092,
+    "perigee_time_A_s": 3941.615090264564,
+    "perigee_time_B_s": 1164.8029546384505,
+    "mother_min_altitude_m": 241769.8362558633,
+    "peak_spool_acceleration_each_end_m_s2": 0.9806650000043342,
+    "full_line_acceleration_limit_m_s2": 1.96133,
+    "minimum_inward_tension_acceleration_m_s2": 0.12995678056288162,
+    "peak_centripetal_acceleration_m_s2": 25.83261504743896,
+    "peak_inward_tension_acceleration_m_s2": 25.832615047438953,
+    "peak_reel_rate_each_end_m_s": 293.12767669689686,
+    "peak_ideal_reel_power_W": 7720511884.649941,
+    "per_orbit_aerodynamic_energy_loss_J": 96284218894.4505,
+    "per_orbit_aerodynamic_angular_momentum_loss_kg_m2_s": 77597826023855.33,
+    "equivalent_circular_torque_replacement_thrust_N": 2061.402115218956,
+    "full_orbit_total_energy_state_residual_J": 0.03125,
+    "full_orbit_total_angular_momentum_state_residual_kg_m2_s": 0.0,
+    "outer_solve": {
+      "coordinates": [
+        -1.1616575084594138,
+        1.0139137856698073,
+        0.8008475035141457,
+        -1.4336713931151623
+      ],
+      "residual": [
+        -1.8626451492309572e-14,
+        1.8207356333732606e-13,
+        5.513429641723633e-14,
+        -2.4868995751603507e-14
+      ],
+      "evaluations": 21,
+      "release_radius_m": 175000.0,
+      "solver_message": "The solution converged."
+    },
+    "stroke_times_s": [
+      [
+        0.0,
+        920.2306522591181
+      ],
+      [
+        920.2306522591181,
+        1278.9077095256027
+      ],
+      [
+        1278.9077095256025,
+        2223.803066543957
+      ],
+      [
+        2223.803066543957,
+        2776.812135626114
+      ]
+    ],
+    "controller_force_replay": {
+      "max_position_error_m": 8.67759891379645e-08,
+      "max_velocity_error_m_s": 3.9711476370383607e-10,
+      "max_specific_angular_momentum_error_m2_s": 5.580484867095947e-06,
+      "rtol": 2e-11,
+      "max_step_s": 5.0
+    },
+    "independent_second_collector": {
+      "catch_position_error_m": 1.2132688447263326e-07,
+      "catch_velocity_error_m_s": 2.1636227121708049e-10,
+      "maximum_rotated_trajectory_error_m": 1.5858228287341683e-07,
+      "maximum_rotated_velocity_error_m_s": 2.0014050355407913e-10,
+      "perigee_longitude_separation_deg": 179.99999999999557,
+      "perigee_epoch_spacing_s": 2776.8121356261963
+    }
+  }
+]

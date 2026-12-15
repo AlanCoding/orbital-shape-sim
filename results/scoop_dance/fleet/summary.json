@@ -1,0 +1,56 @@
+[
+  {
+    "scoops": 1,
+    "model": "finite encounter-load pulses on one point station",
+    "phase_separation_deg": null,
+    "collection_impulse_each_Ns": 6000000.0,
+    "effective_station_impulse_each_Ns": 5806832.354592307,
+    "continuous_thrust_N": 1069.1664470726043,
+    "first_order_eccentricity_kick_per_encounter": 0.00030064781614539386,
+    "initially_circular_final_eccentricity": 0.0035911180027336574,
+    "initially_circular_min_altitude_m": 275873.12330443505,
+    "tuned_thrust_N": 1082.5504104613792,
+    "initial_radial_velocity_m_s": 11.613664709182995,
+    "initial_tangential_offset_m_s": -11.613664708993955,
+    "one_turn_closure": {
+      "radius_m": 4.70644958037883,
+      "radial_velocity_m_s": 2.3122347672735586,
+      "tangential_velocity_m_s": 0.0016719798932172125
+    },
+    "shooting_residual_norm": 1.990966538325934,
+    "tuned_max_eccentricity": 0.0059038263436937315,
+    "tuned_altitude_range_m": [
+      240614.87340218853,
+      317878.51372748334
+    ],
+    "turns": 12,
+    "verified_rotovator_cycle": false
+  },
+  {
+    "scoops": 2,
+    "model": "finite encounter-load pulses on one point station",
+    "phase_separation_deg": 180,
+    "collection_impulse_each_Ns": 6000000.0,
+    "effective_station_impulse_each_Ns": 5806832.354592307,
+    "continuous_thrust_N": 2138.3328941452087,
+    "first_order_eccentricity_kick_per_encounter": 0.00030064781614539386,
+    "initially_circular_final_eccentricity": 2.9345113811910265e-07,
+    "initially_circular_min_altitude_m": 299488.9276076006,
+    "tuned_thrust_N": 2138.3328746576794,
+    "initial_radial_velocity_m_s": -0.41829478191963376,
+    "initial_tangential_offset_m_s": 3.708503817477165e-05,
+    "one_turn_closure": {
+      "radius_m": -1.0337680578231812e-07,
+      "radial_velocity_m_s": -2.1751361822808235e-10,
+      "tangential_velocity_m_s": -1.2823875294998288e-10
+    },
+    "shooting_residual_norm": 2.3512415110003295e-10,
+    "tuned_max_eccentricity": 0.00015939424840238865,
+    "tuned_altitude_range_m": [
+      299791.1782386694,
+      300208.88207111694
+    ],
+    "turns": 12,
+    "verified_rotovator_cycle": false
+  }
+]

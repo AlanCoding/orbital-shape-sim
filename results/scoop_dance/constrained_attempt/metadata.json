@@ -1,0 +1,7 @@
+{
+  "python": "3.14.10",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "config": "configs/scoop_dance/constrained_attempt.json",
+  "equal_mass_halves": true
+}
