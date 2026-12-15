@@ -1,5 +1,11 @@
 # V2 scoop orbits: equal-mass mothership barbell
 
+**Current documents:** [short three-concept results](designs.md) and
+[rotovator numerical study, metrics and animations](rotovator_study.md).
+The current free-CM model closes a full periodic signed-force trajectory under
+exact endpoint gravity and continuous thrust, but rejects it as a cable cycle
+because reset requires compression. This page retains the earlier study.
+
 **Update:** the owner's two-coordinate reel-control proposal now has a
 [closed ideal two-collector cycle](reel_control.md), including matched capture
 velocities, service/reset, integer winding alternatives and verified half-orbit
@@ -22,7 +28,9 @@ The supplied bundle has been integrated into the repository:
 - [`scripts/scoop_dance_legacy/`](../../scripts/scoop_dance_legacy/) preserves the six earlier numerical seeds, with portable imports. They are not imported by the active model.
 
 The adjacent `atmo-scoops` checkout was inspected but not modified. In particular,
-its uncommitted design/publication work was preserved. No commits or pushes were made.
+its uncommitted design/publication work was preserved. The integrated ideal-stage
+work was subsequently checkpointed at `175872a`, at the owner's request. Nothing
+was pushed.
 
 ## The owner's updated architecture
 

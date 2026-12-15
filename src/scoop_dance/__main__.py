@@ -44,6 +44,8 @@ def main():
             "cable",
             "paired",
             "reel-cycle",
+            "tidal-cycle",
+            "free-cycle",
         ],
     )
     parser.add_argument(
@@ -55,11 +57,12 @@ def main():
     parser.add_argument("--max-nfev", type=int, default=150)
     parser.add_argument("--animate", action="store_true")
     args = parser.parse_args()
-    if args.action == "reel-cycle":
+    if args.action in ("reel-cycle", "tidal-cycle", "free-cycle"):
+        name = args.action.replace("-", "_")
         if args.config == Path("configs/scoop_dance/rotovator.json"):
-            args.config = Path("configs/scoop_dance/reel_cycle.json")
+            args.config = Path(f"configs/scoop_dance/{name}.json")
         if args.out == Path("results/scoop_dance/rotovator"):
-            args.out = Path("results/scoop_dance/reel_cycle")
+            args.out = Path(f"results/scoop_dance/{name}")
     args.out.mkdir(parents=True, exist_ok=True)
     config = json.loads(args.config.read_text())
     inputs = Inputs(**config["inputs"])
@@ -72,6 +75,153 @@ def main():
     }
     write_json(args.out / "config.json", config)
     write_json(args.out / "metadata.json", metadata)
+    if args.action == "free-cycle":
+        from .free_cycle import refine_orbit, shoot
+        from .free_cycle import summarize as summarize_free
+        from .render import free_cycle_figures
+
+        cycle, solver = refine_orbit(
+            inputs,
+            config["coordinates"],
+            config.get("turns", 2),
+            config.get("profile", "smooth"),
+        )
+        report, arrays = summarize_free(cycle)
+        report["solver"] = solver
+        report["inputs"] = asdict(inputs)
+        convergence = []
+        for tolerance, step in [
+            (2e-9, 60.0),
+            (2e-10, 30.0),
+            (2e-12, 10.0),
+            (1e-12, 5.0),
+        ]:
+            case = shoot(
+                inputs,
+                cycle.coordinates,
+                config.get("turns", 2),
+                rtol=tolerance,
+                max_step=step,
+                tension_target=None,
+                profile=config.get("profile", "smooth"),
+            )
+            convergence.append(
+                {
+                    "rtol": tolerance,
+                    "max_step_s": step,
+                    "catch_position_error_m": float(
+                        np.linalg.norm(case.catch_error[:2])
+                    ),
+                    "catch_velocity_error_m_s": float(
+                        np.linalg.norm(case.catch_error[2:])
+                    ),
+                    "shooting_residual_norm": float(np.linalg.norm(case.residual)),
+                }
+            )
+        report["fixed_control_convergence"] = convergence
+        write_json(args.out / "summary.json", report)
+        write_json(args.out / "solution.json", {"inputs": asdict(inputs), **solver})
+        np.savez_compressed(args.out / "trajectory.npz", **arrays)
+        free_cycle_figures(report, arrays, args.out, args.animate)
+        print(
+            json.dumps(
+                {
+                    k: report[k]
+                    for k in (
+                        "status",
+                        "continuous_total_thrust_N",
+                        "minimum_tension_N",
+                        "peak_spool_acceleration_m_s2",
+                        "full_cycle_position_error_m",
+                    )
+                },
+                indent=2,
+            )
+        )
+        return
+    if args.action == "tidal-cycle":
+        from .render import tidal_cycle_figures
+        from .tidal import audit, candidate, integrate_rotor, refine
+
+        reports = []
+        selected = None
+        for branch in config["branches"]:
+            flight, rotor, solver = refine(
+                inputs,
+                branch["seed"],
+                strengths=config.get("strengths", [1.0]),
+                turns=branch["turns"],
+            )
+            rotor = integrate_rotor(
+                inputs,
+                rotor.plan,
+                flight.initial_spin_rad_s,
+                rtol=2e-12,
+                max_step=7.5,
+                cells=3,
+            )
+            report, arrays = audit(flight, rotor, solver)
+            report["full_rotations_per_half_orbit"] = branch["turns"]
+            reports.append(report)
+            if branch["turns"] == config["selected_turns"]:
+                selected = (flight, rotor, report, arrays)
+        flight, rotor, report, arrays = selected
+        # Fixed coordinates, independent numerical precision; no re-fitting.
+        convergence = []
+        for tolerance, step in [(2e-9, 60), (2e-10, 30), (2e-11, 15), (2e-12, 7.5)]:
+            f, p, _ = candidate(
+                inputs,
+                report["solver"]["coordinates"],
+                rtol=tolerance,
+                max_step=step,
+                turns=config["selected_turns"],
+            )
+            p = integrate_rotor(
+                inputs,
+                p.plan,
+                f.initial_spin_rad_s,
+                rtol=tolerance,
+                max_step=step,
+                cells=3,
+            )
+            error = f.sol.y[:4, -1] - endpoint(inputs, p, f.flight_s)
+            convergence.append(
+                {
+                    "rtol": tolerance,
+                    "max_step_s": step,
+                    "catch_position_error_m": float(np.linalg.norm(error[:2])),
+                    "catch_velocity_error_m_s": float(np.linalg.norm(error[2:])),
+                }
+            )
+        report["fixed_control_convergence"] = convergence
+        write_json(args.out / "branches.json", reports)
+        write_json(args.out / "summary.json", report)
+        write_json(
+            args.out / "solution.json",
+            {
+                "inputs": asdict(inputs),
+                "coordinates": report["solver"]["coordinates"],
+                "turns": config["selected_turns"],
+            },
+        )
+        np.savez_compressed(args.out / "trajectory.npz", **arrays)
+        tidal_cycle_figures(report, arrays, args.out, args.animate)
+        print(
+            json.dumps(
+                {
+                    k: report[k]
+                    for k in (
+                        "status",
+                        "circular_reference_cycle_closed",
+                        "minimum_tension_N",
+                        "peak_support_force_N",
+                        "events",
+                    )
+                },
+                indent=2,
+            )
+        )
+        return
     if args.action == "reel-cycle":
         flight, outer = solve_outer(
             inputs,

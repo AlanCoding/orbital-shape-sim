@@ -1,0 +1,59 @@
+{
+  "inputs": {
+    "mother_mass_kg": 5000000.0,
+    "scoop_mass_kg": 500000.0,
+    "collection_impulse_Ns": 6000000.0,
+    "center_altitude_m": 400000.0,
+    "perigee_altitude_m": 85000.0,
+    "mother_floor_m": 200000.0,
+    "acceleration_limit_m_s2": 0.980665,
+    "reel_speed_limit_m_s": 300.0,
+    "reel_power_limit_W": 300000000.0,
+    "lift_to_drag": 0.0,
+    "scale_height_m": 7000.0,
+    "thrust_N": null,
+    "service_time_s": 300.0,
+    "motor_efficiency": 1.0,
+    "regeneration_efficiency": 1.0
+  },
+  "selected_turns": 2,
+  "strengths": [
+    1.0
+  ],
+  "branches": [
+    {
+      "turns": 1,
+      "seed": [
+        -1.4720412023056895,
+        1.4515931053516424,
+        0.8335544675549397,
+        -1.435516211794688,
+        1.3646258799527997,
+        1.024016652595697
+      ]
+    },
+    {
+      "turns": 2,
+      "seed": [
+        -1.3822837003942527,
+        1.4212343977742317,
+        0.81656300489283,
+        -1.4353202946562271,
+        1.4190204087437324,
+        0.6143456894738192
+      ]
+    },
+    {
+      "turns": 3,
+      "seed": [
+        -1.3892451446624556,
+        1.4243405463928613,
+        0.8180368073981451,
+        -1.435335277468114,
+        1.4145133159364938,
+        0.45509452667546185
+      ]
+    }
+  ],
+  "seed_source": "Ideal checkpoint 175872a, continued at tidal strengths 0.05, 0.2, 0.5, 1.0; cached roots for quick reproduction."
+}

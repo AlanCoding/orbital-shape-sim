@@ -4,23 +4,40 @@ A simulator for multi-mass systems and tethers in orbit.
 
 ## Multi-ship atmospheric scoop orbits
 
+Start with the [short three-concept overview](docs/scoop_dance/designs.md) for
+results and design status. The [rotovator numerical study](docs/scoop_dance/rotovator_study.md)
+contains the calculations, catch/release metrics, force and energy budgets,
+diagrams, animations and design history.
+
 The [scoop orbit study](docs/scoop_dance/README.md) integrates the v2 handoff from
 the adjacent `atmo-scoops` project. Its `src/scoop_dance/` package models a
 mothership split into two equal barbell masses, continuous thrust, finite-duration
 collection impulses, detachable scoops, and tension-only cable replay.
 
-The latest [two-coordinate reel controller](docs/scoop_dance/reel_control.md)
+The first-stage [two-coordinate reel controller](docs/scoop_dance/reel_control.md)
 closes an **ideal two-collector cycle**, including capture velocity, tip service,
 reset and half-orbit symmetry. It bounds added spool acceleration to 0.1 g and
 searches integer winding branches. This result prescribes a circular midpoint
 and omits tidal torque; a complete freely coupled finite-mass cycle remains
 unverified. Earlier rejected finite-mass trials are retained separately.
 
+The current `scoop_dance.free_cycle` model propagates the CM and both mother
+halves freely, includes exact endpoint gravity and fixed continuous thrust from
+each engine, and changes attached masses without moving or kicking a body.
+Its re-solved full cycle agrees with an independent four-body integration and
+closes energy and angular-momentum budgets. **It is rejected as a cable cycle:
+the reset requires compression.** The animation marks this explicitly. The
+older `scoop_dance.tidal` calculation pinned the midpoint and is retained only
+as a documented detour. The saved ideal result remains unchanged.
+
 ```bash
 PYTHONPATH=src MPLCONFIGDIR=/tmp/mplconfig python -m scoop_dance reel-cycle --animate
+PYTHONPATH=src MPLCONFIGDIR=/tmp/mplconfig python -m scoop_dance tidal-cycle --animate
+PYTHONPATH=src MPLCONFIGDIR=/tmp/mplconfig python -m scoop_dance free-cycle --animate
+PYTHONPATH=src MPLCONFIGDIR=/tmp/mplconfig python -m scoop_dance.design_report
 PYTHONPATH=src MPLCONFIGDIR=/tmp/mplconfig python -m scoop_dance paired --out results/scoop_dance/paired
 PYTHONPATH=src MPLCONFIGDIR=/tmp/mplconfig python -m scoop_dance fleet --out results/scoop_dance/fleet
-PYTHONPATH=src python -m pytest -q tests/test_scoop_dance.py
+PYTHONPATH=src python -m pytest -q tests
 ```
 
 ## Rigid Barbell Simulation

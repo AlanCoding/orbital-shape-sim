@@ -170,7 +170,7 @@ def paired_figure(report, arrays, out):
     plt.close(fig)
 
 
-def reel_cycle_figures(report, arrays, branches, out, animate=False):
+def reel_cycle_figures(report, arrays, branches, out, animate=False, tidal=False):
     """A complete half-cell controller plus both collectors over a full orbit."""
     out = Path(out)
     t = arrays["time_s"] / 60
@@ -202,7 +202,9 @@ def reel_cycle_figures(report, arrays, branches, out, animate=False):
     axes[0, 1].set(
         xlabel="Time (min)",
         ylabel="Retrograde rotations since release",
-        title="Angle follows angular momentum",
+        title="Spin responds to exact differential gravity"
+        if tidal
+        else "Angle follows angular momentum",
     )
     axes[0, 1].legend(fontsize=9)
     axes[1, 0].plot(
@@ -225,10 +227,14 @@ def reel_cycle_figures(report, arrays, branches, out, animate=False):
     axes[1, 1].set(
         xlabel="Time (min)",
         ylabel="Required inward acceleration (g)",
-        title="Cable remains in tension in the ideal model",
+        title="Negative load requires compression — rejected"
+        if tidal
+        else "Cable remains in tension in the ideal model",
     )
     fig.suptitle(
-        "Closed ideal two-collector cycle · fixed circular midpoint, no tidal torque"
+        "Tidal periodic candidate · compression required · NOT a cable solution"
+        if tidal
+        else "Closed ideal two-collector cycle · fixed circular midpoint, no tidal torque"
     )
     for ext in ("png", "svg"):
         fig.savefig(out / f"controller.{ext}", dpi=160)
@@ -250,28 +256,31 @@ def reel_cycle_figures(report, arrays, branches, out, animate=False):
     axes[1].axhline(200, color="gray", ls="--")
     axes[1].set(xlabel="Time across full orbit (min)", ylabel="Altitude (km)")
     fig.suptitle(
-        "Both captures and both releases · half-orbit symmetry checked by propagation"
+        "Tidal candidate geometry · signed-force constraint, prescribed midpoint"
+        if tidal
+        else "Both captures and both releases · half-orbit symmetry checked by propagation"
     )
     for ext in ("png", "svg"):
         fig.savefig(out / f"cycle.{ext}", dpi=160)
     plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
-    for branch in branches:
-        if not branch.get("idealized_cycle_closed"):
-            continue
-        ax.scatter(
-            branch["full_rotations_per_half_orbit"],
-            2 * branch["hold_radius_m"] / 1000,
-            color="#277da8",
+    if branches:
+        fig, ax = plt.subplots(figsize=(8, 4), layout="constrained")
+        for branch in branches:
+            if not branch.get("idealized_cycle_closed"):
+                continue
+            ax.scatter(
+                branch["full_rotations_per_half_orbit"],
+                2 * branch["hold_radius_m"] / 1000,
+                color="#277da8",
+            )
+        ax.set(
+            xlabel="Full rotations per half orbit",
+            ylabel="Contracted full diameter (km)",
+            title="Integer branches: more rotation requires more contraction",
         )
-    ax.set(
-        xlabel="Full rotations per half orbit",
-        ylabel="Contracted full diameter (km)",
-        title="Integer branches: more rotation requires more contraction",
-    )
-    fig.savefig(out / "winding_branches.png", dpi=160)
-    plt.close(fig)
+        fig.savefig(out / "winding_branches.png", dpi=160)
+        plt.close(fig)
     if not animate:
         return
 
@@ -293,8 +302,8 @@ def reel_cycle_figures(report, arrays, branches, out, animate=False):
         xlim=(-reach, reach),
         ylim=(-reach, reach),
         aspect="equal",
-        xlabel="CM-relative x (km)",
-        ylabel="CM-relative y (km)",
+        xlabel="Midpoint-relative x (km)",
+        ylabel="Midpoint-relative y (km)",
     )
     points = [
         ax.scatter(np.zeros(4), np.zeros(4), s=[60, 60, 22, 22], c=colors)
@@ -310,9 +319,173 @@ def reel_cycle_figures(report, arrays, branches, out, animate=False):
             point.set_offsets(data[j])
             line.set_data(data[j, :2, 0], data[j, :2, 1])
         heading.set_text(
-            f"Ideal periodic cycle · t={t[j]:.1f} min\nFixed midpoint orbit; no tidal torque"
+            f"Tidal candidate · t={t[j]:.1f} min\nCompression required; NOT a cable solution"
+            if tidal
+            else f"Ideal periodic cycle · t={t[j]:.1f} min\nFixed midpoint orbit; no tidal torque"
         )
         return *points, *lines, heading
+
+    animation = FuncAnimation(fig, update, frames=len(indexes), interval=60)
+    animation.save(out / "cycle.gif", writer=PillowWriter(fps=16), dpi=95)
+    plt.close(fig)
+
+
+def tidal_cycle_figures(report, arrays, out, animate=False):
+    """Keep rejected signed-force candidates visually distinct from solutions."""
+    reel_cycle_figures(report, arrays, [], out, animate, tidal=True)
+    t = arrays["time_s"] / 60
+    fig, axes = plt.subplots(2, 1, figsize=(10, 7), layout="constrained")
+    axes[0].plot(t, arrays["tension_N"] / 1e6, color="#a83555")
+    axes[0].fill_between(
+        t,
+        arrays["tension_N"] / 1e6,
+        0,
+        where=arrays["tension_N"] < 0,
+        color="#a83555",
+        alpha=0.25,
+    )
+    axes[0].axhline(0, color="gray", lw=1)
+    axes[0].set(
+        ylabel="Signed line force (MN)",
+        title="A cable cannot supply the shaded compression",
+    )
+    axes[1].plot(
+        t,
+        np.linalg.norm(arrays["support_force_N"], axis=1) / 1e3,
+        label="Required midpoint support force",
+        color="#277da8",
+    )
+    axes[1].axhline(
+        report["equivalent_circular_torque_replacement_thrust_N"] / 1e3,
+        color="#a83555",
+        ls="--",
+        label="Mean collection-loss torque budget",
+    )
+    axes[1].set(
+        xlabel="Time (min)",
+        ylabel="Force magnitude (kN)",
+        title="Keeping the geometric midpoint circular has a substantial cost",
+    )
+    axes[1].legend()
+    for ext in ("png", "svg"):
+        fig.savefig(Path(out) / f"forces.{ext}", dpi=160)
+    plt.close(fig)
+
+
+def free_cycle_figures(report, arrays, out, animate=False):
+    """Show propagated bodies and their moving centers, without orbit pinning."""
+    out = Path(out)
+    t = arrays["time_s"] / 60
+    bodies = arrays["body_states"][:, :, :2] / 1000
+    mother_cm = arrays["mother_cm_states"][:, :2] / 1000
+    total_cm = arrays["total_cm_states"][:, :2] / 1000
+    colors = ["#277da8", "#66a5c4", "#a83555", "#ec9b2c"]
+    labels = ["Mother A", "Mother B", "Collector A", "Collector B"]
+    label = (
+        "Verified ideal-mechanics cycle"
+        if report["verified_cycle"]
+        else "Periodic candidate — cable constraints unresolved"
+    )
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5), layout="constrained")
+    axes[0].add_patch(plt.Circle((0, 0), RE / 1000, color="#e0e9f0"))
+    for j in range(4):
+        axes[0].plot(bodies[:, j, 0], bodies[:, j, 1], color=colors[j], label=labels[j])
+        axes[1].plot(
+            t, arrays["altitude_m"][:, j] / 1000, color=colors[j], label=labels[j]
+        )
+    axes[0].plot(total_cm[:, 0], total_cm[:, 1], "k--", lw=0.8, label="Whole-system CM")
+    axes[0].set(aspect="equal", xlabel="x (km)", ylabel="y (km)")
+    axes[0].legend(fontsize=8)
+    axes[1].axhline(85, color="gray", ls=":")
+    axes[1].axhline(200, color="gray", ls="--")
+    axes[1].set(xlabel="Time (min)", ylabel="Altitude (km)")
+    fig.suptitle(label + " · free CM, exact endpoint gravity")
+    for ext in ("png", "svg"):
+        fig.savefig(out / f"cycle.{ext}", dpi=160)
+    plt.close(fig)
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8), layout="constrained")
+    axes[0, 0].plot(t, arrays["length_m"] / 1000, color=colors[0])
+    axes[0, 0].set(ylabel="Full barbell length (km)")
+    axes[0, 1].plot(t, arrays["tension_N"] / 1e6, color=colors[2])
+    axes[0, 1].fill_between(
+        t,
+        arrays["tension_N"] / 1e6,
+        0,
+        where=arrays["tension_N"] < 0,
+        color=colors[2],
+        alpha=0.25,
+    )
+    axes[0, 1].axhline(0, color="gray", ls="--")
+    axes[0, 1].set(
+        ylabel="Signed line force (MN)", title="Negative force requires compression"
+    )
+    axes[1, 0].plot(t, arrays["spool_acceleration_m_s2"] / 9.80665, color=colors[0])
+    axes[1, 0].axhline(0.1, color="gray", ls="--")
+    axes[1, 0].set(ylabel="Added spool acceleration (g)")
+    axes[1, 1].plot(
+        t,
+        np.linalg.norm(mother_cm, axis=1) - RE / 1000,
+        label="CM of the two mother halves",
+    )
+    axes[1, 1].plot(
+        t, np.linalg.norm(total_cm, axis=1) - RE / 1000, label="CM of all four bodies"
+    )
+    axes[1, 1].set(ylabel="CM altitude (km)")
+    axes[1, 1].legend(fontsize=8)
+    for ax in axes.flat:
+        ax.set_xlabel("Time (min)")
+    fig.suptitle(
+        f"Natural orbital motion · constant {report['continuous_total_thrust_N'] / 1000:.3f} kN total thrust"
+    )
+    for ext in ("png", "svg"):
+        fig.savefig(out / f"controller.{ext}", dpi=160)
+    plt.close(fig)
+    if not animate:
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5), layout="constrained")
+    axes[0].add_patch(plt.Circle((0, 0), RE / 1000, color="#e0e9f0"))
+    for j in range(4):
+        axes[0].plot(bodies[:, j, 0], bodies[:, j, 1], color=colors[j], alpha=0.22)
+    relative = bodies - mother_cm[:, None, :]
+    extent = np.abs(bodies).max() * 1.05
+    reach = np.abs(relative).max() * 1.05
+    axes[0].set(
+        xlim=(-extent, extent),
+        ylim=(-extent, extent),
+        aspect="equal",
+        xlabel="x (km)",
+        ylabel="y (km)",
+    )
+    axes[1].set(
+        xlim=(-reach, reach),
+        ylim=(-reach, reach),
+        aspect="equal",
+        xlabel="Relative to moving mother CM (km)",
+        ylabel="y (km)",
+    )
+    points = [
+        ax.scatter(np.zeros(4), np.zeros(4), s=[60, 60, 22, 22], c=colors)
+        for ax in axes
+    ]
+    lines = [ax.plot([], [], color="gray")[0] for ax in axes]
+    cm_mark = axes[0].scatter([], [], marker="+", color="black", s=40)
+    axes[0].text(
+        0.02, 0.02, "+ Whole-system CM", transform=axes[0].transAxes, fontsize=8
+    )
+    heading = fig.suptitle("")
+    indexes = np.linspace(0, len(t) - 1, 160).astype(int)
+
+    def update(frame):
+        j = indexes[frame]
+        for point, line, data in zip(points, lines, [bodies, relative]):
+            point.set_offsets(data[j])
+            line.set_data(data[j, :2, 0], data[j, :2, 1])
+            line.set_color("#c52222" if arrays["tension_N"][j] < 0 else "gray")
+        cm_mark.set_offsets(total_cm[j])
+        heading.set_text(
+            f"{label} · t={t[j]:.1f} min\nFree CM; exact gravity; continuous thrust; red line = compression"
+        )
+        return *points, *lines, cm_mark, heading
 
     animation = FuncAnimation(fig, update, frames=len(indexes), interval=60)
     animation.save(out / "cycle.gif", writer=PillowWriter(fps=16), dpi=95)

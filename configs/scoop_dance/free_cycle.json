@@ -1,0 +1,45 @@
+{
+  "description": "Freely moving periodic signed-force candidate. Rejected as a cable cycle: compression during reset. Ideal starting point preserved in reel_cycle.",
+  "inputs": {
+    "mother_mass_kg": 5000000.0,
+    "scoop_mass_kg": 500000.0,
+    "collection_impulse_Ns": 6000000.0,
+    "center_altitude_m": 400000.0,
+    "perigee_altitude_m": 85000.0,
+    "mother_floor_m": 200000.0,
+    "acceleration_limit_m_s2": 0.980665,
+    "reel_speed_limit_m_s": 300.0,
+    "reel_power_limit_W": 300000000.0,
+    "lift_to_drag": 0.0,
+    "scale_height_m": 7000.0,
+    "thrust_N": null,
+    "service_time_s": 300.0,
+    "motor_efficiency": 1.0,
+    "regeneration_efficiency": 1.0
+  },
+  "turns": 2,
+  "profile": "smooth",
+  "coordinates": [
+    -0.02203401945721625,
+    0.0026347001615290334,
+    -1.4552592825880588,
+    1.4308704001351944,
+    1.3807948469550606,
+    0.6096299854332198,
+    1.8499844834225807,
+    -1.0162824399392036,
+    0.9253783080506148,
+    0.8189757399437965,
+    -1.4360644076475133,
+    1.0308124751738756,
+    -0.8793791588395264,
+    -10.925571685358234,
+    8.885802625605612,
+    -0.5437137918787512
+  ],
+  "provenance": {
+    "ideal_checkpoint": "175872a",
+    "ideal_solution": "results/scoop_dance/reel_cycle/solution.json",
+    "continuation": "Ideal -> fixed-midpoint gravity-gradient winding branches -> freely moving finite-mass shooting. No circular support is retained in this model."
+  }
+}

@@ -1,5 +1,10 @@
 # A closed ideal two-collector cycle with two reel controls
 
+See the [short comparison](designs.md) and [numerical study](rotovator_study.md)
+for the subsequent freely moving, exact-gravity refinement. This page preserves
+the first-stage ideal solution; the later candidates are separately rejected for required
+compression during reset.
+
 14 December 2026. **The proposed inner/outer split works in the requested
 idealization.** The new calculation closes release, continuous atmospheric
 flight, position-and-velocity-matched capture, tip service/reset, and the next

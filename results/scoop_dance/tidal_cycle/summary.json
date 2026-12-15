@@ -1,0 +1,159 @@
+{
+  "status": "CONSTRAINT_VIOLATION",
+  "verified_finite_mass_cycle": false,
+  "model": "exact differential central gravity; explicit variable midpoint-support force",
+  "solver": {
+    "coordinates": [
+      -1.382283700396561,
+      1.4212343977754085,
+      0.8165630048932212,
+      -1.4353202946560875,
+      1.4190204087423564,
+      0.614345689474099
+    ],
+    "residual": [
+      -5.308538675308227e-13,
+      7.683876901865005e-12,
+      -2.426013583901083e-12,
+      7.254179895666013e-12,
+      3.1246116805050406e-12,
+      1.404280337846675e-11
+    ],
+    "history": [
+      {
+        "strength": 1.0,
+        "coordinates": [
+          -1.3822837003574944,
+          1.421234397754131,
+          0.8165630048859559,
+          -1.4353202946538821,
+          1.4190204087668248,
+          0.6143456894553598
+        ],
+        "residual": [
+          3.7252902984619144e-14,
+          -6.787789364655812e-13,
+          -5.928133256400247e-13,
+          1.141448047192739e-12,
+          1.0302869668521453e-13,
+          1.893884354897679e-12
+        ],
+        "evaluations": 10
+      }
+    ]
+  },
+  "events": {
+    "release": {
+      "time_s": 0.0,
+      "altitude_m": 422591.83685797174,
+      "inertial_speed_m_s": 7641.792889434678,
+      "air_relative_speed_m_s": 7146.437279337515,
+      "midpoint_relative_speed_m_s": 196.1488781534624,
+      "tip_relative_speed_m_s": 0.0,
+      "tip_position_error_m": 0.0
+    },
+    "perigee": {
+      "time_s": 4137.044733510837,
+      "altitude_m": 84999.99999994691,
+      "inertial_speed_m_s": 8026.46875507423,
+      "air_relative_speed_m_s": 7555.169314258451,
+      "midpoint_relative_speed_m_s": 647.2116686238112
+    },
+    "catch": {
+      "time_s": 5044.254197116937,
+      "altitude_m": 237075.8657970475,
+      "inertial_speed_m_s": 7841.673516781208,
+      "air_relative_speed_m_s": 7359.653066089793,
+      "midpoint_relative_speed_m_s": 261.3229330233384,
+      "tip_relative_speed_m_s": 3.290455094599794e-08,
+      "tip_position_error_m": 1.461623292070747e-05
+    }
+  },
+  "half_period_s": 2776.812135626114,
+  "flight_s": 5044.254197116937,
+  "capture_phase_s": 2267.4420614908227,
+  "service_and_reset_time_s": 509.37007413529136,
+  "initial_spin_rad_s": -0.0013822837003965608,
+  "initial_angle_rad": 1.4212343977754085,
+  "release_radius_m": 141902.04087423562,
+  "hold_radius_m": 61434.5689474099,
+  "intercept_radius_m": 183554.65633974044,
+  "peak_spool_acceleration_each_end_m_s2": 0.9806650000010881,
+  "minimum_tension_N": -1325448.3948454268,
+  "peak_tension_N": 14654222.930463105,
+  "peak_centripetal_acceleration_m_s2": 5.704392400058506,
+  "peak_collector_attached_acceleration_m_s2": 0.7206776042658707,
+  "peak_collector_aerodynamic_acceleration_m_s2": 0.037242707705844896,
+  "peak_support_force_N": 389149.88707986794,
+  "mean_support_force_magnitude_N": 61686.11125630458,
+  "reverse_tangential_support_impulse_Ns": 92177020.62710968,
+  "peak_reel_power_W": 1902354455.8462975,
+  "peak_reel_rate_each_end_m_s": 260.0408596595174,
+  "mother_min_altitude_m": 205644.0573248323,
+  "maximum_full_diameter_m": 388891.7220392144,
+  "phase_change_per_half_orbit_rad": -12.566370614356039,
+  "spin_return_error_rad_s": 1.4013313079375145e-14,
+  "half_orbit_symmetry_position_error_m": 1.89304730275186e-05,
+  "half_orbit_symmetry_velocity_error_m_s": 4.358364576816513e-08,
+  "collection_impulse_each_Ns": 6000000.000046103,
+  "perigee_altitude_m": 84999.99999994691,
+  "support_work_J": 88912553666.93063,
+  "reel_work_J": 7354519428.433083,
+  "aerodynamic_work_J": -96267073171.73476,
+  "support_angular_impulse_kg_m2_s": 77597844313566.86,
+  "aerodynamic_angular_impulse_kg_m2_s": -77597844417958.36,
+  "energy_balance_error_J": 88.93354797363281,
+  "angular_momentum_balance_error_kg_m2_s": 76679.5,
+  "equivalent_circular_torque_replacement_thrust_N": 2061.402603862064,
+  "extrema_sampling_points": 2407,
+  "cartesian_replay": {
+    "max_position_error_m": 1.3398353032349256e-06,
+    "max_velocity_error_m_s": 3.5289539794104165e-09,
+    "tension_only": false
+  },
+  "independent_second_collector": {
+    "catch_position_error_m": 0.0001555736379781221,
+    "catch_velocity_error_m_s": 3.474245862455238e-07,
+    "maximum_rotated_trajectory_error_m": 6.978529376585072e-06,
+    "maximum_rotated_velocity_error_m_s": 1.1373474744724088e-08,
+    "perigee_longitude_separation_deg": 179.99999999989222,
+    "perigee_epoch_spacing_s": 2776.812135628027
+  },
+  "circular_reference_cycle_closed": false,
+  "violations": [
+    {
+      "constraint": "negative_tension_N",
+      "value": -1325448.3948454268,
+      "limit": 0.0
+    }
+  ],
+  "power_screen_exceeded": true,
+  "speed_screen_exceeded": false,
+  "full_rotations_per_half_orbit": 2,
+  "fixed_control_convergence": [
+    {
+      "rtol": 2e-09,
+      "max_step_s": 60,
+      "catch_position_error_m": 0.0020886475670550096,
+      "catch_velocity_error_m_s": 4.757373783537309e-06
+    },
+    {
+      "rtol": 2e-10,
+      "max_step_s": 30,
+      "catch_position_error_m": 8.431692256478463e-06,
+      "catch_velocity_error_m_s": 1.907176761437861e-08
+    },
+    {
+      "rtol": 2e-11,
+      "max_step_s": 15,
+      "catch_position_error_m": 1.4641069687401316e-05,
+      "catch_velocity_error_m_s": 3.2962732673651784e-08
+    },
+    {
+      "rtol": 2e-12,
+      "max_step_s": 7.5,
+      "catch_position_error_m": 1.5926886093673523e-05,
+      "catch_velocity_error_m_s": 3.591165134936074e-08
+    }
+  ]
+}
