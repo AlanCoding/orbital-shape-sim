@@ -1,0 +1,43 @@
+{
+  "flows": {
+    "coolant_supply": {
+      "mass_flow_kg_s": 15.0,
+      "density_kg_m3": 1000.0,
+      "velocity_m_s": 1.0,
+      "area_m2": 0.015,
+      "diameter_mm": 138.1976597885342
+    },
+    "coolant_return": {
+      "mass_flow_kg_s": 15.0,
+      "density_kg_m3": 1000.0,
+      "velocity_m_s": 1.0,
+      "area_m2": 0.015,
+      "diameter_mm": 138.1976597885342
+    },
+    "product_gas": {
+      "mass_flow_kg_s": 1.0,
+      "density_kg_m3": 10.0,
+      "velocity_m_s": 20.0,
+      "area_m2": 0.005,
+      "diameter_mm": 79.78845608028654
+    }
+  },
+  "power": {
+    "power_W": 1000000.0,
+    "voltage_V": 20000.0,
+    "length_m": 100000.0,
+    "loss_fraction": 0.05,
+    "copper_resistivity_ohm_m": 1.72e-08,
+    "current_A": 50.0,
+    "area_each_m2": 0.00017199999999999998,
+    "diameter_each_mm": 14.798554040663838
+  },
+  "tether": {
+    "assumed_design_tension_N": 100000.0,
+    "assumed_working_stress_Pa": 500000000.0,
+    "area_m2": 0.0002,
+    "diameter_mm": 15.957691216057308
+  },
+  "data_cable_assumed_diameter_mm": 3.0,
+  "coolant_area_per_leg_over_product": 3.0
+}

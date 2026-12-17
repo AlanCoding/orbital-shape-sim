@@ -4,10 +4,18 @@ A simulator for multi-mass systems and tethers in orbit.
 
 ## Multi-ship atmospheric scoop orbits
 
-Start with the [short three-concept overview](docs/scoop_dance/designs.md) for
-results and design status. The [rotovator numerical study](docs/scoop_dance/rotovator_study.md)
+Start with the [multi-craft scoop designs and rendezvous overview](docs/scoop_dance/designs.md)
+for results, design status and related work. The [rotovator numerical study](docs/scoop_dance/rotovator_study.md)
 contains the calculations, catch/release metrics, force and energy budgets,
 diagrams, animations and design history.
+
+The selected v2 direction is **direct push and catch with two collectors**.
+The [direct v2 plan and TODO](docs/scoop_dance/direct_v2_plan.md) covers fast
+compressor-core turnaround, interchangeable tanks/batteries/thermal modules,
+permanent mothership processing and the full system mass-payoff comparison.
+The baseline swaps those modules together as three combined service units,
+each restored aboard the mothership for half an orbit before joining the other
+collector. Separate swap schedules require a demonstrated bottleneck.
 
 The [scoop orbit study](docs/scoop_dance/README.md) integrates the v2 handoff from
 the adjacent `atmo-scoops` project. Its `src/scoop_dance/` package models a

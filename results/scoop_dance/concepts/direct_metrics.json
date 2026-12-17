@@ -1,0 +1,89 @@
+{
+  "status": "PRESCRIBED_CARRIER_GUIDED_STROKE_CYCLE",
+  "verified_finite_mass_mechanism": false,
+  "model_limits": [
+    "Circular carrier prescribed; carrier recoil and reboost not solved",
+    "Two-axis guide reaction required; pole/tether mechanism not solved",
+    "Transfer duration assumed; no collected-mass change"
+  ],
+  "carrier_altitude_m": 200000.0,
+  "carrier_period_s": 5309.643365297989,
+  "collector_mass_kg": 500000.0,
+  "flight_time_s": 4993.062181278584,
+  "service_time_s": 300.0,
+  "release_to_release_time_s": 5666.251722622101,
+  "next_release_longitude_shift_deg": 24.17846167893714,
+  "collection_impulse_Ns": 6000000.0000020405,
+  "atmospheric_work_J": -47537112839.14181,
+  "perigee_altitude_m": 84999.9999999972,
+  "perigee_time_s": 1102.0154867787462,
+  "apogee_altitude_m": 313831.42084655166,
+  "apogee_time_s": 3742.268339896627,
+  "catch_position_error_m": 4.6566128730773926e-09,
+  "catch_velocity_error_m_s": 1.6019762327967815e-11,
+  "guide_coordinate_acceleration_m_s2": 0.8,
+  "events": {
+    "release": {
+      "collector_altitude_m": 184520.32679149508,
+      "inertial_speed_m_s": 7814.338928285832,
+      "relative_to_carrier_speed_m_s": 162.0325909239231,
+      "relative_velocity_carrier_radial_alongtrack_m_s": [
+        -159.51558123492293,
+        28.448899184399124
+      ],
+      "speed_along_rotating_guide_m_s": 160.8973798928284,
+      "stroke_length_m": 16179.979285235713,
+      "stroke_time_s": 201.1217248660355,
+      "peak_contact_acceleration_m_s2": 0.82159774358634,
+      "peak_transverse_guide_acceleration_m_s2": 0.3618051457182992,
+      "peak_contact_force_N": 410798.87179317,
+      "peak_absolute_inertial_contact_power_W": 905075604.6694933,
+      "inertial_contact_work_J": 45826543961.1543
+    },
+    "catch": {
+      "collector_altitude_m": 211576.8047272861,
+      "inertial_speed_m_s": 7770.134048419812,
+      "relative_to_carrier_speed_m_s": 138.36580570390308,
+      "relative_velocity_carrier_radial_alongtrack_m_s": [
+        -137.51232345947327,
+        -15.344610938940605
+      ],
+      "speed_along_rotating_guide_m_s": 137.654253181985,
+      "stroke_length_m": 11842.93338693127,
+      "stroke_time_s": 172.06781647748127,
+      "peak_contact_acceleration_m_s2": 0.8160249244120178,
+      "peak_transverse_guide_acceleration_m_s2": 0.3155621040004528,
+      "peak_contact_force_N": 408012.4622060089,
+      "peak_absolute_inertial_contact_power_W": 656956763.2099019,
+      "inertial_contact_work_J": 1710568877.9980469
+    }
+  },
+  "collection": {
+    "reference_frame": "Equatorial prograde orbit; rigidly corotating atmosphere; no wind",
+    "reporting_window": "Altitude at or below ceiling; not an intake-open schedule",
+    "ceiling_altitude_m": 100000.0,
+    "perigee_altitude_m": 84999.9999999972,
+    "perigee_inertial_speed_m_s": 7927.209901108878,
+    "perigee_air_relative_speed_m_s": 7455.910460293095,
+    "entry_time_from_perigee_s": -404.33319186901247,
+    "exit_time_from_perigee_s": 420.3874491052877,
+    "duration_s": 824.7206409743002,
+    "air_relative_speed_range_m_s": [
+      7430.950573570455,
+      7457.070253715946
+    ],
+    "inertial_speed_range_m_s": [
+      7903.324838540444,
+      7928.428187147391
+    ],
+    "range_method": "501 uniformly spaced times plus exact perigee event"
+  },
+  "alongtrack_slip_range_m": [
+    0.0,
+    456000.4565307783
+  ],
+  "tight_replay": {
+    "catch_position_error_m": 6.770458902820055e-07,
+    "catch_velocity_error_m_s": 7.211474336021151e-10
+  }
+}

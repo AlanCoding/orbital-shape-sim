@@ -417,7 +417,12 @@ def free_cycle_figures(report, arrays, out, animate=False):
     )
     axes[0, 1].axhline(0, color="gray", ls="--")
     axes[0, 1].set(
-        ylabel="Signed line force (MN)", title="Negative force requires compression"
+        ylabel="Cable tension (MN)"
+        if report["verified_cycle"]
+        else "Signed line force (MN)",
+        title="Tension throughout the cycle"
+        if report["verified_cycle"]
+        else "Negative force requires compression",
     )
     axes[1, 0].plot(t, arrays["spool_acceleration_m_s2"] / 9.80665, color=colors[0])
     axes[1, 0].axhline(0.1, color="gray", ls="--")
@@ -483,7 +488,12 @@ def free_cycle_figures(report, arrays, out, animate=False):
             line.set_color("#c52222" if arrays["tension_N"][j] < 0 else "gray")
         cm_mark.set_offsets(total_cm[j])
         heading.set_text(
-            f"{label} · t={t[j]:.1f} min\nFree CM; exact gravity; continuous thrust; red line = compression"
+            f"{label} · t={t[j]:.1f} min\n"
+            + (
+                "Taut cable; exact gravity; continuously thrusting ends"
+                if report["verified_cycle"]
+                else "Free CM; exact gravity; continuous thrust; red line = compression"
+            )
         )
         return *points, *lines, cm_mark, heading
 

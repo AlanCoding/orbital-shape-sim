@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "carrier_altitude_m": 200000.0,
+    "perigee_altitude_m": 85000.0,
+    "collector_mass_kg": 500000.0,
+    "collection_impulse_Ns": 6000000.0,
+    "guide_acceleration_m_s2": 0.8,
+    "service_time_s": 300.0,
+    "scale_height_m": 7000.0
+  },
+  "coordinates": [
+    2.011217248660355,
+    2.846660601672183,
+    1.7206781647748126,
+    0.2125864035134631,
+    0.9403761868285786,
+    -1.611986198123311
+  ]
+}

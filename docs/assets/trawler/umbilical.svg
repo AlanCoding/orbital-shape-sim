@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="720pt" viewBox="0 0 1152 720" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title>Hypothetical collector–mothership umbilical</title>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>Hypothetical collector–mothership umbilical</dc:title>
+    <dc:date>2026-12-16T23:02:25.247080</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 720
+L 1152 720
+L 1152 0
+L 0 0
+z
+" style="fill: #fbfcfe"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 201.6 400.202778
+C 233.265987 400.202778 263.63928 387.621748 286.030514 365.230514
+C 308.421748 342.83928 321.002778 312.465987 321.002778 280.8
+C 321.002778 249.134013 308.421748 218.76072 286.030514 196.369486
+C 263.63928 173.978252 233.265987 161.397222 201.6 161.397222
+C 169.934013 161.397222 139.56072 173.978252 117.169486 196.369486
+C 94.778252 218.76072 82.197222 249.134013 82.197222 280.8
+C 82.197222 312.465987 94.778252 342.83928 117.169486 365.230514
+C 139.56072 387.621748 169.934013 400.202778 201.6 400.202778
+z
+" clip-path="url(#p03857a7371)" style="fill: #dfedf6; stroke: #277da8; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 514.8 400.202778
+C 546.465987 400.202778 576.83928 387.621748 599.230514 365.230514
+C 621.621748 342.83928 634.202778 312.465987 634.202778 280.8
+C 634.202778 249.134013 621.621748 218.76072 599.230514 196.369486
+C 576.83928 173.978252 546.465987 161.397222 514.8 161.397222
+C 483.134013 161.397222 452.76072 173.978252 430.369486 196.369486
+C 407.978252 218.76072 395.397222 249.134013 395.397222 280.8
+C 395.397222 312.465987 407.978252 342.83928 430.369486 365.230514
+C 452.76072 387.621748 483.134013 400.202778 514.8 400.202778
+z
+" clip-path="url(#p03857a7371)" style="fill: #f5e3e9; stroke: #a83555; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 358.56 600.297226
+C 376.842366 600.297226 394.378395 593.033565 407.30598 580.10598
+C 420.233565 567.178395 427.497226 549.642366 427.497226 531.36
+C 427.497226 513.077634 420.233565 495.541605 407.30598 482.61402
+C 394.378395 469.686435 376.842366 462.422774 358.56 462.422774
+C 340.277634 462.422774 322.741605 469.686435 309.81402 482.61402
+C 296.886435 495.541605 289.622774 513.077634 289.622774 531.36
+C 289.622774 549.642366 296.886435 567.178395 309.81402 580.10598
+C 322.741605 593.033565 340.277634 600.297226 358.56 600.297226
+z
+" clip-path="url(#p03857a7371)" style="fill: #e1efe6; stroke: #267c59; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 133.2 541.985951
+C 136.590874 541.985951 139.843323 540.638742 142.241032 538.241032
+C 144.638742 535.843323 145.985951 532.590874 145.985951 529.2
+C 145.985951 525.809126 144.638742 522.556677 142.241032 520.158968
+C 139.843323 517.761258 136.590874 516.414049 133.2 516.414049
+C 129.809126 516.414049 126.556677 517.761258 124.158968 520.158968
+C 121.761258 522.556677 120.414049 525.809126 120.414049 529.2
+C 120.414049 532.590874 121.761258 535.843323 124.158968 538.241032
+C 126.556677 540.638742 129.809126 541.985951 133.2 541.985951
+z
+" clip-path="url(#p03857a7371)" style="fill: #f6d39a; stroke: #cf8a24; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 171.36 541.985951
+C 174.750874 541.985951 178.003323 540.638742 180.401032 538.241032
+C 182.798742 535.843323 184.145951 532.590874 184.145951 529.2
+C 184.145951 525.809126 182.798742 522.556677 180.401032 520.158968
+C 178.003323 517.761258 174.750874 516.414049 171.36 516.414049
+C 167.969126 516.414049 164.716677 517.761258 162.318968 520.158968
+C 159.921258 522.556677 158.574049 525.809126 158.574049 529.2
+C 158.574049 532.590874 159.921258 535.843323 162.318968 538.241032
+C 164.716677 540.638742 167.969126 541.985951 171.36 541.985951
+z
+" clip-path="url(#p03857a7371)" style="fill: #f6d39a; stroke: #cf8a24; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 522 542.987445
+C 525.656473 542.987445 529.163679 541.534713 531.749196 538.949196
+C 534.334713 536.363679 535.787445 532.856473 535.787445 529.2
+C 535.787445 525.543527 534.334713 522.036321 531.749196 519.450804
+C 529.163679 516.865287 525.656473 515.412555 522 515.412555
+C 518.343527 515.412555 514.836321 516.865287 512.250804 519.450804
+C 509.665287 522.036321 508.212555 525.543527 508.212555 529.2
+C 508.212555 532.856473 509.665287 536.363679 512.250804 538.949196
+C 514.836321 541.534713 518.343527 542.987445 522 542.987445
+z
+" clip-path="url(#p03857a7371)" style="fill: #a8bac4; stroke: #183347; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 648 531.792
+C 648.687406 531.792 649.346751 531.518891 649.832821 531.032821
+C 650.318891 530.546751 650.592 529.887406 650.592 529.2
+C 650.592 528.512594 650.318891 527.853249 649.832821 527.367179
+C 649.346751 526.881109 648.687406 526.608 648 526.608
+C 647.312594 526.608 646.653249 526.881109 646.167179 527.367179
+C 645.681109 527.853249 645.408 528.512594 645.408 529.2
+C 645.408 529.887406 645.681109 530.546751 646.167179 531.032821
+C 646.653249 531.518891 647.312594 531.792 648 531.792
+z
+" clip-path="url(#p03857a7371)" style="fill: #d7c8e9; stroke: #7953a6; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 746.64 635.04
+L 1096.56 635.04
+Q 1105.2 635.04 1105.2 626.4
+L 1105.2 87.84
+Q 1105.2 79.2 1096.56 79.2
+L 746.64 79.2
+Q 738 79.2 738 87.84
+L 738 626.4
+Q 738 635.04 746.64 635.04
+z
+" clip-path="url(#p03857a7371)" style="fill: #edf3f6"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 648 498.24
+L 648 522
+" clip-path="url(#p03857a7371)" style="fill: none; stroke: #7953a6; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 28px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183347" x="46.8" y="48.314531" transform="rotate(-0 46.8 48.314531)">Collector–mothership umbilical</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #60788a" x="50.4" y="84.997266" transform="rotate(-0 50.4 84.997266)">Cross-section · bores and cores to scale</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #277da8" x="201.6" y="137.876484" transform="rotate(-0 201.6 137.876484)">Coolant supply</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #277da8" x="201.6" y="252.616289" transform="rotate(-0 201.6 252.616289)">15 kg/s</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #277da8" x="201.6" y="287.848125" transform="rotate(-0 201.6 287.848125)">Ø 138 mm</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #277da8" x="201.6" y="331.897852" transform="rotate(-0 201.6 331.897852)">Mothership → collector</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a83555" x="514.8" y="137.876484" transform="rotate(-0 514.8 137.876484)">Coolant return</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 19px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a83555" x="514.8" y="252.616289" transform="rotate(-0 514.8 252.616289)">15 kg/s</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 16px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a83555" x="514.8" y="287.848125" transform="rotate(-0 514.8 287.848125)">Ø 138 mm</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a83555" x="514.8" y="331.897852" transform="rotate(-0 514.8 331.897852)">Collector → mothership</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #60788a" x="358.56" y="431.057461" transform="rotate(-0 358.56 431.057461)">Same nonboiling liquid · same flow area</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #267c59" x="358.56" y="514.37707" transform="rotate(-0 358.56 514.37707)">1 kg/s</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #267c59" x="358.56" y="549.146602" transform="rotate(-0 358.56 549.146602)">Ø 80 mm</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 15px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #267c59" x="358.56" y="628.85707" transform="rotate(-0 358.56 628.85707)">Product gas</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #267c59" x="358.56" y="652.758047" transform="rotate(-0 358.56 652.758047)">Collector → mothership</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #183347" x="133.2" y="531.797656" transform="rotate(-0 133.2 531.797656)">+</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #183347" x="171.36" y="531.797656" transform="rotate(-0 171.36 531.797656)">−</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 14px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #cf8a24" x="151.2" y="482.437266" transform="rotate(-0 151.2 482.437266)">Power pair</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #cf8a24" x="151.2" y="580.305586" transform="rotate(-0 151.2 580.305586)">2 × Ø 14.8 mm</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #60788a" x="151.2" y="605.957656" transform="rotate(-0 151.2 605.957656)">Copper cores</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #183347" x="522" y="482.177461" transform="rotate(-0 522 482.177461)">Structural tether</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #183347" x="522" y="580.305586" transform="rotate(-0 522 580.305586)">Ø 16.0 mm</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7953a6" x="648" y="482.176953" transform="rotate(-0 648 482.176953)">Data</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #7953a6" x="648" y="580.305586" transform="rotate(-0 648 580.305586)">Ø 3 mm</text>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183347" x="759.6" y="116.01668" transform="rotate(-0 759.6 116.01668)">Illustrative sizing basis</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #277da8" x="759.6" y="161.057461" transform="rotate(-0 759.6 161.057461)">Coolant — each direction</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183347" x="759.6" y="191.757656" transform="rotate(-0 759.6 191.757656)">15 kg/s · 1,000 kg/m³ · 1 m/s</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #267c59" x="759.6" y="234.497461" transform="rotate(-0 759.6 234.497461)">Compressed product gas</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183347" x="759.6" y="265.197656" transform="rotate(-0 759.6 265.197656)">1 kg/s · 10 kg/m³ · 20 m/s</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 18px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183347" x="759.6" y="312.116484" transform="rotate(-0 759.6 312.116484)">Flow area: 3 : 3 : 1</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #60788a" x="759.6" y="341.517656" transform="rotate(-0 759.6 341.517656)">Supply : return : product</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #cf8a24" x="759.6" y="386.416953" transform="rotate(-0 759.6 386.416953)">Power</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183347" x="759.6" y="416.397656" transform="rotate(-0 759.6 416.397656)">1 MW · 20 kV DC · 100 km run</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #60788a" x="759.6" y="443.497852" transform="rotate(-0 759.6 443.497852)">Two conductors · 5% resistive loss</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183347" x="759.6" y="487.937461" transform="rotate(-0 759.6 487.937461)">Structural core</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183347" x="759.6" y="517.657852" transform="rotate(-0 759.6 517.657852)">100 kN load · 500 MPa working stress</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #183347" x="759.6" y="562.097461" transform="rotate(-0 759.6 562.097461)">Additional layers</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #60788a" transform="translate(759.6 588.340312)">Pipe walls, insulation, shielding,</text>
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; fill: #60788a" transform="translate(759.6 604.290313)">spacers and protective sleeve</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #60788a" x="50.4" y="694.057852" transform="rotate(-0 50.4 694.057852)">A = mass flow / (density × speed)     ·     Pipe walls and insulation not sized; spacing illustrative</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p03857a7371">
+   <rect x="0" y="0" width="1152" height="720"/>
+  </clipPath>
+ </defs>
+</svg>

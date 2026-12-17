@@ -1,7 +1,10 @@
 # V2 scoop orbits: equal-mass mothership barbell
 
-**Current documents:** [short three-concept results](designs.md) and
+**Current documents:** [multi-craft scoop designs and rendezvous](designs.md) and
 [rotovator numerical study, metrics and animations](rotovator_study.md).
+The selected next direction is recorded in the
+[direct v2 equipment split and TODO](direct_v2_plan.md): two collector cores,
+module exchange, and permanent mothership power, radiators and processing.
 The current free-CM model closes a full periodic signed-force trajectory under
 exact endpoint gravity and continuous thrust, but rejects it as a cable cycle
 because reset requires compression. This page retains the earlier study.

@@ -1,8 +1,8 @@
 # Rotovator numerical study and design history
 
-14 December 2026. Detailed numerical record, with the ideal model preserved at commit `175872a`.
+15 December 2026. Detailed numerical record. The ideal model is preserved at commit `175872a`; the freely moving, compression-requiring candidate is checkpointed at `873b4f4`.
 
-The short [three-concept results overview](designs.md) is the entry point. This
+The [multi-craft scoop designs and rendezvous overview](designs.md) is the entry point. This
 document retains the rotovator calculations, assumptions and failed approaches.
 The fixed-midpoint tidal calculation below is a historical detour, not the
 physical model of the freely moving mothership requested by the owner.
@@ -26,7 +26,7 @@ candidate tables below.
 
 | Design or calculation | Result | What remains |
 |---|---|---|
-| Direct pusher, low circular carrier | Vacuum equal-period rendezvous geometry | Finite push/catch stroke, atmospheric losses, recoil, reset |
+| Direct push/catch, prescribed circular carrier | Drag-loaded atmospheric flight, matched finite guide strokes, 300 s docked service and relaunch | Finite carrier recoil/reboost; hardware that supplies the required two-axis guide force |
 | Equal-mass rotovator, simultaneous two-collector launch | Opposite perigees, continuous atmospheric passes, taut free-flight barbell | Both catches and the repeating service cycle |
 | Variable-length rotovator, ideal stage | Complete repeating two-collector geometry; zero relative catch velocity; bounded spool acceleration | Tidal forces, freely reacting midpoint and propulsion closure |
 | Variable-length rotovator, historical fixed-midpoint tidal stage | Exact endpoint gravity; periodic position, velocity and spin | Rejected: compression and artificial circular support |
@@ -52,6 +52,118 @@ The geometric midpoint then differs from the CM of the attached assembly.
 The current model accounts for that mass difference and lets both ends move.
 
 The cross-repository interface is spacecraft masses and collection impulse. Here each collector loses **6.000 MN·s of scalar drag impulse per pass**, equivalent to 12 m/s at 500 t. Drag acts continuously in a rotating exponential atmosphere, with a 7 km scale height, calibrated to that impulse and an actual 85 km perigee. Lift/drag is zero for the main examples. The two collectors make two passes per carrier orbit. Propellant depletion, collected-gas mass growth, tether mass and spool inertia are deferred.
+
+## Collection speed and the compressor handoff
+
+For the compressor handoff, use speed relative to the incoming gas:
+
+$$
+v_{\rm air}(t)=\left|\mathbf v_{\rm collector}(t)
+-\boldsymbol\Omega_\oplus\times\mathbf r_{\rm collector}(t)\right|.
+$$
+
+The current planar model assumes an equatorial prograde orbit, rigid atmospheric
+corotation, and no wind. At the 85 km perigee, the gas moves at **471.299 m/s**
+in the prograde direction. At that instant the velocity vectors are parallel,
+so this subtracts directly from inertial speed. Away from perigee the code
+subtracts the **vectors**, including the collector's radial motion. Different
+inclinations or wind models require a corresponding atmospheric velocity vector.
+These are freestream intake conditions; downstream inlet/shock/compressor
+velocities are not calculated by the orbital model.
+
+| Trajectory | Inertial speed at 85 km | Air-relative speed at 85 km | Air-relative range below 100 km | Time below 100 km |
+|---|---:|---:|---:|---:|
+| Direct guided exchange, drag included | 7,927.210 m/s | **7,455.910 m/s** | 7,430.951–7,457.070 m/s | 824.721 s |
+| Rotovator ideal-stage collector, drag included | 8,027.896 m/s | **7,556.597 m/s** | 7,531.935–7,557.786 m/s | 531.428 s |
+| Tidal tether 2:3, vacuum | 8,641.720 m/s | **8,170.421 m/s** | 8,152.988–8,170.421 m/s | 244.559 s |
+| Tidal tether 3:4, vacuum | 8,415.398 m/s | **7,944.099 m/s** | 7,926.167–7,944.099 m/s | 291.753 s |
+| Tidal tether 4:5, vacuum | 8,290.105 m/s | **7,818.806 m/s** | 7,800.587–7,818.806 m/s | 332.366 s |
+
+The 85–100 km band is an explicit reporting convention. The drag model has no
+hard cutoff there, and this table does not specify the intake-open schedule.
+Perigee is a common reference point, rather than an assertion that it is the
+maximum speed: the drag-loaded passes reach their speed maximum slightly before
+perigee. Ranges use 501 uniformly spaced samples in the window plus the exact
+perigee event.
+
+The rotovator row corresponds to the preserved ideal-stage animation. Its free
+collector uses full central gravity and collection drag, even though the rotor
+model is idealized. For comparison, the **rejected free-CM candidate** has
+**7,554.529 m/s air-relative** and **8,025.829 m/s inertial** at perigee, for either
+collector. That diagnostic is not a replacement for a working tension-only
+cycle. Slippage rows omit collection drag, so they are starting conditions for
+compressor studies, not a closed repeating collection operation. In those vacuum
+seeds each atmospheric pass has the same speed profile.
+
+The machine-readable [central metrics](../../results/scoop_dance/design_report/metrics.json)
+now include a `collection` block for each main trajectory. The companion
+[collection profiles](../../results/scoop_dance/design_report/collection_profiles.json)
+contain time relative to perigee, altitude, atmosphere-relative speed and inertial
+speed, in seconds, metres and m/s. The generator is `collection_metrics.py`,
+called by `direct_cycle.summarize` and `design_report.build`; the figures and
+existing orbit solutions do not need to be refitted for this report.
+
+## Catch/release and cable-length comparisons
+
+The overview now keeps three separate comparisons together:
+[collection speeds](designs.md#collection-speed-the-compressor-input),
+[catch/release speeds and tether length](designs.md#catch-and-release-speeds-and-tether-length), and
+[tether lengths and spooling](designs.md#tether-lengths-and-spooling).
+The overview uses release speed relative to the direct carrier CM, local
+rotovator tip, or upper tidal-tether mothership. Its **catch speed** is the
+collector's mismatch against the receiving tip for the rotovator and tidal
+tether: **0 m/s** in their matched ideal cases. For direct push/catch it gives
+the speed to be removed over the guide's braking stroke, relative to the
+mothership CM. The prose above the table defines these reference frames.
+The ideal rotovator releases at **0 m/s relative to its tip**. Its
+203.290 m/s release speed relative to the barbell midpoint is a rotation
+diagnostic, not a release-speed mismatch at the attachment.
+
+For a radially hanging tidal tether of length $L$ rotating at carrier rate
+$n$, the release-speed difference from the **upper mothership** is $nL$:
+462.643, 343.071 or 272.189 m/s for 2:3, 3:4 or 4:5. This is not a release
+kick and is not the catch speed. The collector inherits the lower tip's
+velocity at release, and returns with that tip's velocity at capture.
+Collection losses are still absent from these vacuum examples.
+
+For the ideal rotovator, the saved half-span is 102.680 km when contracted;
+the maximum full span is 364.910 km. The change in deployed full span is
+159.551 km. If both ends reel equally, each handles 79.775 km of cable travel.
+This is the main barbell cable's adjustment, not a separate accelerating cable
+or a manufacturing-length estimate. The full release and catch spans are
+350.000 km and 364.424 km. These values belong to the preserved ideal model,
+not to the rejected free-CM trajectory or an accepted full tidal cycle.
+The overview's single representative tether extent uses the maximum full
+span, **364.910 km**, rather than a half-arm or spool travel.
+
+The direct concept's representative tether extent follows from constant
+acceleration at the specified **0.1 g** limit. With
+$a = 0.980665\ \mathrm{m/s^2}$ and $L = v^2/(2a)$, the carrier-relative
+release speed of 162.032591 m/s requires **13.386 km** of acceleration travel;
+the catch speed of 138.365806 m/s requires **9.761 km** of braking travel.
+The overview uses the longer run, **13.386 km**, as the representative cable
+extent. These are straight-line constant-relative-acceleration estimates,
+without a tidal correction or a finite-mass carrier response.
+
+The existing animated direct example instead specifies 16.180 km launch and
+11.843 km capture **guide travel**. Its longer strokes and transverse guide
+forces belong to that particular trajectory. The representative 0.1 g sizing
+does not replace those simulated paths or specify the short separation pole,
+cable routing, or drum reserve.
+
+For tidal slippage, the 814.762 / 478.948 / 335.963 km lengths are the long
+**support tethers**. A cable-based restoration of real collection losses needs a release/reset
+acceleration cable and powered spool, or a separately solved way to perform
+that work with the main tether. The matched catch itself needs no braking
+stroke. The current vacuum
+solution does not size either option. The overview explicitly carries that
+extra exchange-hardware allowance rather than treating it as zero because
+the vacuum catch velocity matches. Drum reserve, terminations, structural
+margins, spool geometry and motor/generator sizing remain separate work.
+
+The central metrics expose these distinctions under `ideal.tether_geometry`,
+`direct.exchange_hardware`, and each resonance's `exchange_hardware` block.
+Uncalculated hardware lengths are JSON `null`, not zero.
 
 ## The freely moving model
 
@@ -178,11 +290,11 @@ The cable compression is a physical failure, not a rounding error. The spool
 maximum is equal to the requested bound to numerical precision. The existing
 300 MW power screen is also exceeded; hardware feasibility is not established.
 
-| Collector event | Altitude | Inertial speed | Speed relative to rotating air | Tip-relative speed |
-|---|---:|---:|---:|---:|
-| Release | 420.633 km | 7,643.330 m/s | 7,148.113 m/s | 0 by release condition |
-| Atmospheric perigee | 85.000 km | 8,025.829 m/s | 7,554.529 m/s | Not attached |
-| Catch | 237.903 km | 7,840.058 m/s | 7,357.977 m/s | < 10⁻⁶ m/s numerically |
+| Collector event | Altitude | Speed relative to rotating air | Tip-relative speed |
+| --- | ---: | ---: | ---: |
+| Release | 420.633 km | 7,148.113 m/s | 0 by release condition |
+| Atmospheric perigee | 85.000 km | 7,554.529 m/s | Not attached |
+| Catch | 237.903 km | 7,357.977 m/s | < 10⁻⁶ m/s numerically |
 
 The two collectors have the same event metrics, separated by half a cycle and
 180° in longitude. For example, their perigees occur at 84.3407° and 264.3407°.
@@ -240,6 +352,76 @@ The remaining task is to find a tension-compatible reset and re-close the orbit,
 or establish which design parameter must change. The present search does not
 show that the whole architecture is impossible.
 
+## Finding a reset that a cable can actually perform
+
+The checkpoint is useful because it closes the orbital bookkeeping. It is not
+permission to use a cable as a strut. Changing the reset changes the spin at the
+next release, which changes the collector orbit, which changes the next catch.
+We have to solve that whole loop again.
+
+The expanded controller adds a periodic cubic-spline correction to the saved
+ideal length program. Its radius, radius rate and radius acceleration agree
+across the cycle boundary. The extra freedom acts throughout the flight and
+reset, rather than trying to fix a late force violation with one extra reset
+coefficient. A separate winding count permits another complete rotation.
+
+The search preserves the physical rules from the free-CM model: exact endpoint
+gravity, conservative mass changes, equal continuous engine thrust, a matched
+catch and a repeating orbital state. A trial can have a negative signed line
+force during optimization, but it cannot be accepted with one. The optimizer
+checks tension and spool acceleration at each sampled point separately. A
+small trust region keeps its proposed correction close enough that the full
+propagated trajectory can confirm or reject it.
+
+A continuation starts from the ideal program and gradually introduces the
+collector back-reaction and differential gravity. Its intermediate force is
+
+\[
+\mathbf g_{\lambda,\pm}=(1-\lambda)\mathbf g(\mathbf R)
++\lambda\mathbf g(\mathbf r_\pm).
+\]
+
+Collector masses, their impulse budgets and total thrust are also multiplied
+by \(\lambda\), keeping the collection velocity loss unchanged. This is a
+numerical route to a starting point. **Only \(\lambda=1\) is the requested
+physical model.** No intermediate continuation case is a design result.
+
+The expanded search has not yet produced an accepted physical cycle. Extra
+rotations, finer control timing, a reset with a genuine slack interval, and
+separate engine thrust levels have all been explored. Those trials do not
+establish that the problem is impossible. They establish that the current
+search has not solved it. A small closure error and a positive cable force
+must occur in the **same full-gravity trajectory** before it belongs in the
+results overview.
+
+The saved [continuation checkpoint](../../configs/scoop_dance/profile_search_checkpoint.json)
+keeps one useful starting point for further work. It uses 85% of the
+differential gravity and collector loading. Its JSON includes a replay at
+full strength, which fails both catch closure and tension. This checkpoint
+must not be mistaken for a solution obtained by making a small final
+numerical adjustment.
+
+### What allowing slack would mean
+
+Payout and the distance between the spacecraft become different quantities.
+If \(L_c\) is cable payout and \(d=|\mathbf r_+-\mathbf r_-|\), a massless
+cable must satisfy
+
+\[
+L_c-d\ge0,\qquad T\ge0,\qquad T(L_c-d)=0.
+\]
+
+When the cable is slack, each end follows gravity and its own engine, with
+**zero cable force**. Winding the drum does not push an endpoint onto the
+commanded curve. The spool command still obeys the 0.1 g limit; natural
+spacecraft separation can accelerate independently of that command.
+
+For a lossless return to tension, payout must meet the actual separation with
+matching separation rate. Otherwise an impact, damping loss or separate
+catcher would have to be included. The experimental slack integrator is checked
+against two independent Kepler trajectories. Clipping a negative tension value
+in a plot, while retaining the old prescribed motion, is not a slack model.
+
 ## Historical first stage: the ideal rotovator cycle
 
 The control idea is fairly simple. Contract the barbell, spend most of the available time at the smaller radius, then extend to meet the returning collector. Contraction makes it rotate faster. The contracted radius sets the angle, and the final radius sets the intercept diameter. The incoming radial velocity is also matched; the collector is not stopped by an impact at the end.
@@ -285,7 +467,6 @@ The 300 MW power screen retained in the original configuration is exceeded by bo
 | Event and measurement | Ideal cycle | Tidal signed-force candidate |
 |---|---:|---:|
 | Release altitude | 494.101 km | 422.592 km |
-| Release speed, Earth-centered inertial | 7,563.080 m/s | 7,641.793 m/s |
 | Release speed relative to rotating air | 7,062.478 m/s | 7,146.437 m/s |
 | Release speed relative to midpoint | 203.290 m/s | 196.149 m/s |
 | Release speed relative to attached tip | 0 | 0 |
@@ -293,7 +474,6 @@ The 300 MW power screen retained in the original configuration is exceeded by bo
 | Perigee inertial speed | 8,027.896 m/s | 8,026.469 m/s |
 | Perigee air-relative speed | 7,556.597 m/s | 7,555.169 m/s |
 | Catch altitude | 285.569 km | 237.076 km |
-| Catch speed, Earth-centered inertial | 7,787.026 m/s | 7,841.674 m/s |
 | Catch speed relative to rotating air | 7,301.541 m/s | 7,359.653 m/s |
 | Catch speed relative to midpoint | 195.474 m/s | 261.323 m/s |
 | Numerical tip-relative catch speed | < 10⁻⁶ m/s | < 10⁻⁶ m/s |
@@ -377,12 +557,12 @@ This animation includes exact differential gravity and the signed constraint for
 
 These remain useful because they expose different failure modes. The earlier freely moving barbell model already included exact endpoint gravity and finite-mass response; it was the later simplified cycle animation that omitted tidal torque.
 
-| Trial | Release inertial speed | Inertial speed at final epoch | Tip-relative error at final epoch | Peak free-collector aerodynamic acceleration | Result |
-|---|---:|---:|---|---:|---|
-| Simultaneous paired launch, collector A | 7,728.406 m/s | 7,744.756 m/s | 58.3 km; 495.4 m/s | 0.03121 m/s² | Flight seed, no catch |
-| Simultaneous paired launch, collector B | 7,728.406 m/s | 7,740.804 m/s | 127.3 km; 337.9 m/s | 0.03121 m/s² | Flight seed, no catch |
-| Single-collector matched encounter | 7,800.883 m/s | 7,649.968 m/s | < 1 mm; < 10⁻⁶ m/s | 0.03225 m/s² | Compression and low-altitude violation |
-| Constrained single-collector search | 7,836.786 m/s | 7,505.030 m/s | 11.56 km; 7.41 m/s | 0.04758 m/s² | Not closed; wrong perigee/impulse |
+| Trial | Tip-relative error at final epoch | Peak free-collector aerodynamic acceleration | Result |
+| --- | --- | ---: | --- |
+| Simultaneous paired launch, collector A | 58.3 km; 495.4 m/s | 0.03121 m/s² | Flight seed, no catch |
+| Simultaneous paired launch, collector B | 127.3 km; 337.9 m/s | 0.03121 m/s² | Flight seed, no catch |
+| Single-collector matched encounter | < 1 mm; < 10⁻⁶ m/s | 0.03225 m/s² | Compression and low-altitude violation |
+| Constrained single-collector search | 11.56 km; 7.41 m/s | 0.04758 m/s² | Not closed; wrong perigee/impulse |
 
 The paired launch uses a 140 km barbell and a 300 km midpoint reference. Its two actual perigees are 85 km and 180° apart, but occur 46.912 minutes apart rather than the 45.260-minute nominal half period. Mother-half altitude stays above 230.178 km and tensile force ranges from 0.841 to 2.038 MN. Its maximum mother-half tether acceleration is 0.8152 m/s². Those useful launch properties do not solve the catches.
 
@@ -394,13 +574,118 @@ The matched single encounter uses a 235.057 km initial full barbell and a 81.278
 
 ## Direct push and catch
 
-The clean vacuum seed puts the carrier at 200 km, the collector perigee at 85 km, and its apogee at 315 km. Both have the same semimajor axis, hence the same **88.494-minute period**. At their common release/return position, collector inertial speed is **7,784.262 m/s**, but its velocity direction differs from the carrier's. The rendezvous velocity difference is **136.091 m/s**. Perigee speed is **7,921.558 m/s**.
+The direct example now includes finite launch and capture strokes, collection
+drag, and time at the dock. It repeats relative to a prescribed 200 km circular
+carrier. It does not yet close a freely moving finite-mass carrier or establish
+that a pole and cable alone can supply the computed guide reactions.
 
-That velocity difference is the mechanical problem. At an assumed constant 0.1 g, a one-dimensional acceleration estimate gives **138.77 seconds** and **9.44 km** of stroke. This estimate ignores orbital curvature and differential gravity during the push; it is not a simulated pusher or a rigorous bound on a real mechanism. It does show why “close contact” is not automatically compact.
+![Computed collector flight, finite capture, transfer and launch](../../results/scoop_dance/concepts/direct.gif)
 
-No finite-mass pusher/reset solution is claimed. These numbers include **zero collection impulse**; adding the required drag changes the return problem. There are no verified pusher forces, power figures, servicing time or physical catch acceleration to report yet.
+### The flight has to come back to a moving catcher
 
-## The higher resonant carriers
+Use a straight guide in the carrier's rotating radial/along-track frame. Its
+launch displacement is $\mathbf q=\tfrac12 a_g t^2\mathbf u_l$, and its
+capture displacement is $\mathbf q=\tfrac12 a_g(t_c-t)^2\mathbf u_c$.
+Here $a_g=0.8$ m/s², and the two guide directions are solved independently.
+Both strokes meet the dock with zero relative velocity. The collector stays
+there for an assumed 300 seconds before launch begins again.
+
+The six shooting coordinates are launch duration and direction, capture
+duration and direction, free-flight duration, and atmospheric drag calibration.
+The six conditions are the four Cartesian position/velocity matches at the
+moving catcher's entry point, an 85 km perigee, and 6 MN·s of scalar drag impulse.
+The collector follows exact spherical-Earth gravity and continuous drag in the
+rotating atmosphere during free flight. There is no collection impulse applied
+as a hidden velocity jump. Atmospheric force during the high-altitude guided
+strokes is neglected.
+
+The matched encounter applies no latch impulse: the catcher must already have
+the collector's position and velocity. Braking then takes the full capture
+stroke. The animation uses the propagated flight and the specified guide paths;
+it does not move the collector directly onto the mothership at rendezvous.
+
+| Quantity | Release: end of launch | Catch: beginning of braking |
+|---|---:|---:|
+| Collector altitude | 184.520 km | 211.577 km |
+| Speed relative to mothership CM | **162.033 m/s** | **138.366 m/s** |
+| Relative velocity, carrier radial component | −159.516 m/s | −137.512 m/s |
+| Relative velocity, carrier along-track component | +28.449 m/s | −15.345 m/s |
+| Speed along the rotating guide | 160.897 m/s | 137.654 m/s |
+| Guide stroke length | 16.180 km | 11.843 km |
+| Guide stroke duration | 201.122 s | 172.068 s |
+| Peak required non-gravitational contact acceleration | 0.821598 m/s² | 0.816025 m/s² |
+| Peak transverse guide acceleration | 0.361805 m/s² | 0.315562 m/s² |
+
+"Relative to mothership" compares inertial velocity vectors at the same time.
+The rotating guide speed is a different quantity because the guide endpoint is
+kilometres from the carrier. At the dock, both relative speeds are zero.
+The two encounter speeds cannot be obtained just by subtracting the 12 m/s
+scalar collection loss: their positions and velocity directions also differ.
+
+The collector passes perigee at **18.367 min**, climbs above the mothership,
+reaches its **313.831 km apogee at 62.371 min**, and starts capture on the
+inward leg at **83.218 min**. The catcher is then at **211.577 km**, above the
+200 km carrier. Its maximum along-track lead is **456.000 km**. The animation
+plots altitude against that lead so neither the high apogee nor the slip is
+lost at the scale of the Earth.
+
+Capture, service and launch extend the operational period to **94.438 min**,
+compared with the carrier's **88.494 min** orbital period. The next launch is
+advanced by **24.178° modulo one orbit**. This is a repeating exchange in the
+carrier frame, with a different Earth longitude on each repetition. It is not
+an inertially closed, one-carrier-orbit trajectory.
+
+### What the guide has to supply
+
+For carrier rate $n$ and local position $\mathbf r=(R,0)+\mathbf q$, the
+required non-gravitational acceleration, expressed in that rotating frame, is
+
+$$
+\mathbf a_{\rm guide}=\ddot{\mathbf q}
++2n\hat{\mathbf z}\times\dot{\mathbf q}
+-n^2\mathbf r-\mathbf g(\mathbf r).
+$$
+
+This includes the full gravity difference and the lateral force needed to
+follow the rotating guide. The resulting acceleration stays below 0.1 g for
+both strokes. **A single axial pole or tether does not supply the transverse
+component by itself.** A mechanism that produces this trajectory remains to be
+designed; these are required collector loads, not a hardware qualification.
+This example models one collector. Carrier recoil, fleet phasing, propulsion
+closure, structural mass, motor conversion losses and collected-mass growth
+are not modeled. The five-minute transfer time is an
+input, not a throughput calculation.
+
+The separate [pole-and-tether animation](../../results/scoop_dance/concepts/pole_tether_stroke.gif)
+shows the intended force handoff without claiming to implement these guide
+paths. Compression establishes separation. During payout the tether pulls
+inward and slows outward motion; after reversal, reel-in accelerates inward
+motion. Release ends the sketch. Its frame reset does not represent an orbital
+return, and it carries no length, force or 0.1 g sizing claim.
+
+### Numerical checks and the old vacuum seed
+
+The saved [solution](../../results/scoop_dance/concepts/direct_solution.json)
+and [metrics](../../results/scoop_dance/concepts/direct_metrics.json) reproduce
+this example through `direct_cycle.solve` and `direct_cycle.summarize`.
+Tightening the free-flight integration to a 3 s maximum step without refitting
+leaves less than 1 micrometre of catch-position error and less than
+$10^{-8}$ m/s of catch-velocity error. Tests also check the atmospheric
+work/energy balance, the higher apogee before catch, continuity through all
+contact boundaries, zero relative velocity throughout service, return to
+the same local release state, and independent Cartesian Newtonian integration
+of both contact strokes. The force maxima are densely sampled.
+
+The earlier vacuum illustration had equal semimajor axes, an 85 km perigee,
+a 315 km apogee, and an 88.494 min period. **Its release and catch relative speeds
+were both 136.091 m/s** because it used the same encounter point after one
+unperturbed orbit, zero collection loss and instantaneous exchange. That was a
+valid vacuum seed, but it did not show capture, transfer or a finite launch.
+Its 9.44 km constant-acceleration estimate is superseded by the guided-stroke
+lengths above for the drag-loaded example. The old values remain identified as
+`direct_vacuum_seed` in the central metrics file.
+
+## Tidal tether and orbital slippage resonance
 
 The other approach is to move the carrier higher and let the collector make several atmospheric passes before returning. A lower, radially hanging tip can match the collector's apogee velocity while the carrier and collector complete different integer numbers of revolutions.
 
@@ -413,13 +698,25 @@ These are exact vacuum geometric seeds with a prescribed carrier and negligible 
 | Radial tether length | 814.762 km | 478.948 km | 335.963 km |
 | Carrier period | 184.422 min | 146.195 min | 129.256 min |
 | Collector period | 122.948 min | 109.646 min | 103.404 min |
-| Full rendezvous repeat time | 6.1474 h | 7.3098 h | 8.6170 h |
-| Ideal release/catch inertial speed | 5,631.573 m/s | 6,241.759 m/s | 6,588.573 m/s |
-| Ideal tip-relative release/catch speed | 0 | 0 | 0 |
+| Free flight to catch | 6.1474 h | 7.3098 h | 8.6170 h |
+| Attached hold: one carrier orbit | 184.422 min | 146.195 min | 129.256 min |
+| Release-to-release including hold | 9.2211 h | 9.7463 h | 10.7713 h |
+| Release speed relative to upper mothership | 462.643 m/s | 343.071 m/s | 272.189 m/s |
+| Catch speed relative to lower tip | **0 m/s** | **0 m/s** | **0 m/s** |
 | Perigee inertial speed, at 85 km | 8,641.720 m/s | 8,415.398 m/s | 8,290.105 m/s |
 | Outward acceleration needed to hold lower tip | 0.85462 m/s² | 0.77849 m/s² | 0.68927 m/s² |
 
-The lower-tip acceleration is \(\mu/r_a^2-n_m^2r_a\), the difference between local gravity and the acceleration of the prescribed rotating tip. It is not a capture deceleration. Once released, the vacuum collector has zero non-gravitational acceleration. A finite catcher mass, tether tension, reel profile, atmosphere, service schedule and propulsion budget still need to be solved together. The table therefore has no finite mothership-to-collector mass ratio or validated motor power.
+The animation continues beyond the matched vacuum encounter. The collector
+latches at the lower tip and follows it for exactly one carrier orbital
+period, then releases again. For the 3:4 example this is 7.3098 h in free
+flight followed by 146.195 min attached, totaling 9.7463 h. The held collector
+moves through a complete circle while retaining zero velocity relative to
+the tip; the animation does not continue the free Kepler ellipse during
+servicing. Position and velocity match at capture and release. The next
+release has the original position and velocity after four carrier orbits.
+This prescribed-carrier hold assumes servicing at the tip and no mass change.
+
+The lower-tip acceleration is \(\mu/r_a^2-n_m^2r_a\), the difference between local gravity and the acceleration of the prescribed rotating tip. It is not a capture deceleration. Once released, the vacuum collector has zero non-gravitational acceleration. A finite catcher mass, tether tension, reel profile, atmosphere, servicing loads and propulsion budget still need to be solved together. The table therefore has no finite mothership-to-collector mass ratio or validated motor power.
 
 ## Why two collectors still help
 
@@ -451,8 +748,26 @@ PYTHONPATH=src python -m scoop_dance reel-cycle --animate
 PYTHONPATH=src python -m scoop_dance tidal-cycle --animate
 PYTHONPATH=src python -m scoop_dance free-cycle --animate
 PYTHONPATH=src python -m scoop_dance.design_report
+PYTHONPATH=src python -m scoop_dance.concept_figures
 PYTHONPATH=src python -m pytest -q tests
 ```
+
+The expanded periodic-profile search has its own entry point. It needs `g++`
+for an optional, cached RK4 shooting accelerator. Final verification uses the
+independent adaptive Python propagator and Cartesian force replay:
+
+```sh
+PYTHONPATH=src python -m scoop_dance.profile_run search --out results/scoop_dance/profile_search
+PYTHONPATH=src python -m scoop_dance.profile_run search --config configs/scoop_dance/profile_search_checkpoint.json --out results/scoop_dance/profile_search
+PYTHONPATH=src python -m scoop_dance.profile_run verify --config path/to/full_strength_candidate.json --out results/scoop_dance/profile_cycle --animate
+```
+
+The first two commands are alternative starting points, not instructions to
+run both. Search stops with an explicit failure if a continuation stage does
+not converge; it does not relabel that stage as a working design. The verifier
+rejects reduced-gravity checkpoints. The overview illustrations can be
+regenerated independently with `scoop_dance.concept_figures`; their GIFs show
+the stated vacuum geometry and retain that qualification in the frame.
 
 The free-CM CLI re-solves the cached orbital seed, then audits the actual full
 cycle and writes its acceptance status. It does not silently optimize away

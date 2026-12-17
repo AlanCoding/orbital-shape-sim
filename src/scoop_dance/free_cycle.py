@@ -121,6 +121,8 @@ class Cycle:
     thrust_N: float
     residual: np.ndarray
     catch_sign: int = -1
+    perigee_local_collector: int = 1
+    perigee_state: object = None
 
     @property
     def half_period_s(self):
@@ -227,6 +229,11 @@ def advance_cell(
 
         peri.direction = 1
 
+        def peri_launched(t, y):
+            return np.dot(y[6:8], y[8:10])
+
+        peri_launched.direction = 1
+
         def ground(t, y, attached=attached):
             return (
                 min(
@@ -249,12 +256,18 @@ def advance_cell(
             atol=rtol * 0.001,
             max_step=max_step,
             dense_output=True,
-            events=(ground,) if attached else (ground, peri),
+            events=(ground, peri_launched)
+            if attached
+            else (ground, peri_launched, peri),
         )
         if not sol.success or sol.t[-1] < end - 1e-6:
             raise ValueError("Non-completing atmospheric trajectory")
+        for time, event in zip(sol.t_events[1], sol.y_events[1]):
+            normalized = event.copy()
+            normalized[10:14] = event[6:10]
+            perigees.append((time, normalized))
         if not attached:
-            perigees.extend(zip(sol.t_events[1], sol.y_events[1]))
+            perigees.extend(zip(sol.t_events[2], sol.y_events[2]))
         segments.append(sol)
         state = sol.y[:, -1].copy()
     if len(perigees) != 1 or catch_error is None:
@@ -360,6 +373,11 @@ def shoot(
         force,
         residual,
     )
+    event = next(s for s in segments if s.t[0] <= perigee_t <= s.t[-1]).sol(perigee_t)
+    result.perigee_local_collector = (
+        0 if np.linalg.norm(event[6:10] - perigee_y[10:14]) < 0.001 else 1
+    )
+    result.perigee_state = perigee_y[10:14].copy()
     if len(x) == 17 and tension_target is not None:
         values = []
         for stroke, sol in zip(plan.strokes, segments):
@@ -730,6 +748,14 @@ def replay(cycle, cells=2, rtol=2e-12, max_step=10.0, strict=True):
             catch_sign=sign,
             perigee_time_s=float(pt),
             perigee_altitude_m=float(np.linalg.norm(py[10:12]) - RE),
+            perigee_state=py[10:14].copy(),
+            perigee_local_collector=0
+            if np.linalg.norm(
+                next(s for s in parts if s.t[0] <= pt <= s.t[-1]).sol(pt)[6:10]
+                - py[10:14]
+            )
+            < 0.001
+            else 1,
         )
         result.append(current)
         last = parts[-1].y[:, -1]
@@ -963,19 +989,26 @@ def summarize(cycle, verify=True):
         label = "B" if k % 2 == 0 else "A"
         for name, t, yy in [
             ("release", 0.0, cell.initial[6:10]),
-            ("catch", cell.capture_s, cell.segments[-2].y[10:14, -1]),
+            (
+                "catch",
+                cell.capture_s,
+                next(
+                    segment.y[10:14, -1]
+                    for segment in cell.segments
+                    if abs(segment.t[-1] - cell.capture_s) < 1e-7
+                ),
+            ),
             (
                 "perigee",
                 cell.perigee_time_s,
-                next(
-                    s for s in cell.segments if s.t[0] <= cell.perigee_time_s <= s.t[-1]
-                ).sol(cell.perigee_time_s)[10:14],
+                cell.perigee_state,
             ),
         ]:
             record = {
                 "event": name,
                 "collector": ("A" if k % 2 == 0 else "B")
                 if name == "release"
+                or (name == "perigee" and cell.perigee_local_collector == 0)
                 else label,
                 "time_s": float(k * cycle.half_period_s + t),
                 "altitude_m": float(np.linalg.norm(yy[:2]) - RE),
